@@ -18,6 +18,18 @@ The owner wants as many views, subscribers, comments and shares as possible, and
 - **Subscribers:** recurring characters (Dave and his buddy).
 - 25-35 s, one story, only verified facts.
 
+## The first 3 seconds are the thumbnail (owner, 12 December 2026)
+
+YouTube picks a cover frame by itself and may take one from the middle (it did for episode 001), so:
+
+- Give every episode a `title` in `episode({...})`: at most 4 big words, `\n` for a second line, e.g. `'CAR DOOR\nvs COP'`.
+  It is drawn from frame 0 and fades out at 3 s. It must match the story and promise nothing the video does not pay off.
+- The biggest action happens within the first 2 seconds, with a face showing a clear emotion. Keep it below the title.
+- `python3 make.py episodes/NNN_name.js --thumb <second>` (the best moment between 0 and 2.7) writes
+  `out/NNN_name_thumb.jpg`. LOOK at it, then commit it with the episode.
+- After the YouTube upload, set it as the thumbnail with Windsor `execute_action` youtube `update_video_thumbnail`
+  (`video_id`, `image_url` = the raw.githubusercontent.com URL of the jpg). This is free. Do not buy or generate thumbnails.
+
 ## One episode, step by step
 
 1. **Story** (68-85 words, about 26 s spoken). Order: absurd-sounding hook, the dumb idea, the friend mocks it,
@@ -31,7 +43,7 @@ The owner wants as many views, subscribers, comments and shares as possible, and
    `{from: 'first words of the phrase', name, blur, draw(t, lt, k)}`; `at('phrase')` gives the second it is spoken.
    2-4 s per shot; vary wide shot, close-up and insert; the first frame must already show the action.
 5. **Check:** `python3 make.py episodes/NNN_name.js --sheet`, look at the PNG (Read tool), fix overlaps, empty frames,
-   characters out of frame and hidden payoffs, check again.
+   characters out of frame and hidden payoffs, check again. Make the thumbnail frame (see above) and look at it too.
 6. **Build:** `python3 make.py episodes/NNN_name.js --voice` writes `out/NNN_name.mp4` (sound turned down for the voice).
 7. **Publish the file:** commit the episode, its timings and the mp4 on branch `stickman` and push. The file is then at
    `https://raw.githubusercontent.com/pckevin1000/guy/stickman/stickman/out/NNN_name.mp4`.

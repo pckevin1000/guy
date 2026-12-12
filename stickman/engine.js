@@ -508,6 +508,20 @@ function captions(x, t) {
   x.restore();
 }
 
+// ---------- headline ----------
+// Big words over the first 3 seconds, so the opening frames work as a thumbnail. Full size from frame 0.
+function headline(x, t, text) {
+  const a = clamp((3 - t) / 0.25); if (!a) return;
+  x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+  text.split('\n').forEach((line, i) => {
+    let size = 170; x.font = `700 ${size}px P`;
+    const w = x.measureText(line).width; if (w > 940) { size = Math.floor(size * 940 / w); x.font = `700 ${size}px P`; }
+    const y = 440 + i * 185;
+    x.lineWidth = 36; x.strokeStyle = '#000'; x.strokeText(line, 540, y); x.fillStyle = i ? '#fff' : '#ffe04d'; x.fillText(line, 540, y);
+  });
+  x.restore();
+}
+
 // ---------- episode ----------
 const shotStart = i => i ? at(SHOTS[i].from) - 0.06 : 0;
 function episode(ep) {
@@ -535,6 +549,7 @@ function episode(ep) {
     const v = main.createRadialGradient(540, 920, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(20,0,30,0)'); v.addColorStop(1, 'rgba(20,0,30,.45)');
     main.fillStyle = v; main.fillRect(0, 0, W, H);
     if (s.captions !== false) captions(main, t);
+    if (ep.title) headline(main, t, ep.title);
     if (lt < 0.07 && i) { main.fillStyle = `rgba(255,255,255,${0.2 * (1 - lt / 0.07)})`; main.fillRect(0, 0, W, H); }
   };
 }
