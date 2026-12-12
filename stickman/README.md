@@ -8,7 +8,7 @@ synthesized by this code.
 ## One episode, step by step
 
 1. **Story** (68-85 words, about 26 s spoken). Order: absurd-sounding hook, the dumb idea, the friend mocks it,
-   "But you see, in GTA 6..." with 2-3 facts you verified on the web today, a twist that pays off the hook, then one
+   "But you see, in GTA 6..." with 2-3 facts you verified on the web today (if reputable sources disagree on a control, leave it out), a twist that pays off the hook, then one
    short like-and-subscribe line that belongs to the joke. A new visible action for every phrase.
 2. **Voice:** `vidiq_voiceover_generate`, voiceId `TX3LPaxmHKxFdv7VOQHJ` (Liam), `script` starting with `[excited]`,
    the same words as the episode text (say "GTA six", write "GTA 6" in the episode).

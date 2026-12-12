@@ -1,4 +1,5 @@
 // Episode 001: the car door (hidden controls). Voice: Liam. See README.md.
+// The published video has the "Click the left stick" sentence cut out: sources disagree on that control.
 episode({
   text: 'This man opened his car door and flattened a cop! Dave thought a door was just for getting in. His buddy laughed: "Nice door, Dave!" But you see, in GTA 6, press square while driving, and that door swings out like a hammer! Car stuck? Click the left stick and push it! In a hurry? Tap triangle twice and bail with the engine running! Dave did exactly that. And his buddy drove off in his car! Like and subscribe, before your buddy takes yours!',
   drop: 'And his buddy',
