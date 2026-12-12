@@ -109,6 +109,7 @@ const STYLES = {
   buddy: { shirt: '#7b5cf0', shade: '#5a3fc4', hat: 'curls', hatCol: '#7a4a24', phones: true },
   cop: { shirt: '#2f4f9e', shade: '#213a78', hat: 'police', hatCol: '#22376f', badge: true },
   biker: { shirt: '#2c2c36', shade: '#1a1a22', hat: 'helmet', hatCol: '#ffc62b' },
+  grandpa: { shirt: '#7c9a63', shade: '#58734a', hat: 'old', hatCol: '#f4f4f7', specs: true },
 };
 const POSES = {
   idle: [[-0.36, 0.88, -0.38, 0.62], [0.36, 0.88, 0.38, 0.62]],
@@ -150,6 +151,7 @@ function face(x, o) {
   };
   ell(x, mx - 0.27, hy - 0.08, 0.06, 0.036, 'rgba(255,110,140,.45)');
   ell(x, mx + 0.27, hy - 0.08, 0.06, 0.036, 'rgba(255,110,140,.45)');
+  if (m === 'sleep') { [-1, 1].forEach(s => line(x, [[s * ex - 0.08, ey], [s * ex, ey - 0.055], [s * ex + 0.08, ey]], INK, 0.038)); ell(x, mx, hy - 0.2, 0.045, 0.055, '#4a0f1c', INK, 0.022); }
   if (m === 'neutral') { eyes(1); brow(-1, 0.15, 0.15); brow(1, 0.15, 0.15); line(x, [[mx - 0.07, hy - 0.17], [mx + 0.07, hy - 0.17]], INK, 0.034); }
   if (m === 'happy') { eyes(1); brow(-1, 0.18, 0.17); brow(1, 0.18, 0.17); openMouth(0.13, 0.09); }
   if (m === 'smug') {
@@ -187,6 +189,16 @@ function hat(x, st) {
     x.beginPath(); x.arc(0, hy + 0.04, 0.47, 0.08, Math.PI - 0.08); x.quadraticCurveTo(0, hy + 0.34, 0.468, hy + 0.077);
     x.fillStyle = st.hatCol; x.fill(); x.strokeStyle = INK; x.lineWidth = 0.038; x.stroke();
     line(x, [[-0.2, hy + 0.44], [0, hy + 0.5], [0.2, hy + 0.44]], 'rgba(255,255,255,.8)', 0.04);
+  }
+  if (st.hat === 'old') {
+    [-1, 1].forEach(s => { [[0.36, 0.14], [0.4, 0.02], [0.33, 0.25]].forEach(p => ell(x, s * p[0], hy + p[1], 0.1, 0.09, st.hatCol, INK, 0.026)); });
+    line(x, [[-0.06, hy + 0.39], [0.02, hy + 0.53], [0.12, hy + 0.47]], st.hatCol, 0.045);
+  }
+  if (st.specs) {
+    const ey = hy + 0.035;
+    [-1, 1].forEach(s => ell(x, s * 0.155, ey, 0.125, 0.125, 'rgba(190,230,255,.18)', INK, 0.028));
+    line(x, [[-0.035, ey + 0.02], [0.035, ey + 0.02]], INK, 0.028);
+    [-1, 1].forEach(s => ell(x, s * 0.075, hy - 0.1, 0.095, 0.042, st.hatCol, INK, 0.022, s * -0.35));
   }
   if (st.hat === 'curls') {
     for (let i = 0; i < 9; i++) { const a = 0.35 + i * (Math.PI - 0.7) / 8; ell(x, Math.cos(a) * 0.36, hy + Math.sin(a) * 0.36, 0.13, 0.13, st.hatCol, INK, 0.028); }
@@ -245,6 +257,7 @@ function guy(x, o) {
   hat(x, st);
   x.restore();
   drawArm(1);
+  if (o.hold) o.hold(x, arms);
   x.restore();
 }
 
