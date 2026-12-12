@@ -1,4 +1,8 @@
-# Stickman Shorts for @GTA-6-STREAMER
+# Stickman Shorts for Vice City Stickman (@vicecitystickmanshorts)
+
+Account names (owner, 12 December 2026). In video descriptions use: YouTube @vicecitystickmanshorts, Instagram and Threads
+@vicecitystickman. The old names (@GTA-6-STREAMER, vicecitylive050) are gone. The owner has not confirmed new TikTok or X
+names, so leave those two out until he does. Account ids are unchanged, so posting settings stay the same.
 
 Own 2.5D stickman engine. The owner approved this style on 12 December 2026 ("from now on always videos like this").
 Genre reference: one-story stickman Shorts such as "Ricks Clips". Copy the genre only: never their characters, scripts or clips.
