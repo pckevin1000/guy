@@ -1,0 +1,44 @@
+# Stickman Shorts for @GTA-6-STREAMER
+
+Own 2.5D stickman engine. The owner approved this style on 12 December 2026 ("from now on always videos like this").
+Genre reference: one-story stickman Shorts such as "Ricks Clips". Copy the genre only: never their characters, scripts or clips.
+Never use game footage, Rockstar art or logos, other creators' material, or AI-generated video. Everything here is drawn and
+synthesized by this code.
+
+## One episode, step by step
+
+1. **Story** (68-85 words, about 26 s spoken). Order: absurd-sounding hook, the dumb idea, the friend mocks it,
+   "But you see, in GTA 6..." with 2-3 facts you verified on the web today, a twist that pays off the hook, then one
+   short like-and-subscribe line that belongs to the joke. A new visible action for every phrase.
+2. **Voice:** `vidiq_voiceover_generate`, voiceId `TX3LPaxmHKxFdv7VOQHJ` (Liam), `script` starting with `[excited]`,
+   the same words as the episode text (say "GTA six", write "GTA 6" in the episode).
+3. **Timings:** `vidiq_edit_media` `op: transcribe_media` on the voiceover (1 credit), poll, put all `words` strings in a
+   text file, then `python3 timings.py episodes/NNN_name.js words.txt`.
+4. **Scenes:** write `episodes/NNN_name.js` (copy `001_car_door.js`, then change story, shots and sounds). A shot is
+   `{from: 'first words of the phrase', name, blur, draw(t, lt, k)}`; `at('phrase')` gives the second it is spoken.
+   2-4 s per shot; vary wide shot, close-up and insert; the first frame must already show the action.
+5. **Check:** `python3 make.py episodes/NNN_name.js --sheet`, look at the PNG (Read tool), fix overlaps, empty frames,
+   characters out of frame and hidden payoffs, check again.
+6. **Build:** `python3 make.py episodes/NNN_name.js --voice` writes `out/NNN_name.mp4` (sound turned down for the voice).
+7. **Publish the file:** commit the episode, its timings and the mp4 on branch `stickman` and push. The file is then at
+   `https://raw.githubusercontent.com/pckevin1000/guy/stickman/stickman/out/NNN_name.mp4`.
+8. **Add the voice:** `vidiq_compose`, format vertical, `captions: {style: 'none'}` (captions are already drawn),
+   `voiceover: {audioUrl: <voiceover mcpJobId>, volume: 1}`, one video scene with that URL, `duration` = the duration
+   printed by make.py, `keepNativeAudio: true` (music and sound effects). If compose cannot read the raw URL, import it
+   with `vidiq_video_upload` (free) and use the returned videoUrl.
+
+## Engine (engine.js)
+
+- Camera: `cam({x, y, z, yaw, pitch, f, cy, sx, sy, noBoost})`; `proj(c, [x,y,z])` gives screen pixels.
+- Sets: `street(x, c)` (sunset art-deco road), `swamp(x, c)` (mud track), `pad(x, {k, btn:'sq'|'tri'|'ls', press, rip, label})`
+  (controller insert).
+- People: `actor(x, c, px, pz, opts, py)` or `guy(g, opts)` inside `billboard`. `style`: dave, buddy, cop, biker.
+  `mood`: neutral, happy, smug, shock, worried, angry, laugh, effort, dizzy. `pose`: idle, hips, present, point, belly,
+  wheel, panic, thumb, push, wave, fly, sneak, stop. Also `walk`, `rot`, `flip`, `sit`, `lean`, `tilt`, `bob`, `shades`.
+- Vehicles: `car(x, c, {x, z, y, h, spin, shake, door, driver, lights, col, dark, stripe})`, `scooter(x, c, x, z, {rot, y})`.
+- Effects: `burst`, `dizzyStars`, `puffs`, `splash`, `speedLines`, `subscribe`, shapes `ell`, `line`, `path`, `star`, `poly`.
+- World: x to the right, y up, z away from the camera; the road is z 3 to 10, buildings at z 14.
+- Sounds (`sfx` in the episode, `[name, start, end?]`): engine, whoosh, bonk, slide, pop, ding, click, crash, mud, strain,
+  splat, siren, thud, rev, horn. Music and the comedy stop (`drop: 'phrase'`) are made by `audio.py`.
+
+New sets, props or characters may be added to the engine when a story needs them.
