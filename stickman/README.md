@@ -5,11 +5,24 @@ Genre reference: one-story stickman Shorts such as "Ricks Clips". Copy the genre
 Never use game footage, Rockstar art or logos, other creators' material, or AI-generated video. Everything here is drawn and
 synthesized by this code.
 
+## Keep them watching (owner, 12 December 2026)
+
+The owner wants as many views, subscribers, comments and shares as possible, and viewers who stay to the end. Every episode:
+
+- **No swipe:** the first frame already shows the action and the first words are the punch.
+- **Keep watching:** something new every 1-2 seconds (shot, movement or sound). Cut any line that adds nothing.
+- **Stay to the end:** promise something in the hook that only happens in the last seconds.
+- **Watch again:** let the last picture run into the first.
+- **One ask at the end, rotate it:** an easy either-or question for comments ("Team Dave or team cop?"), or a share joke
+  ("send this to the friend who drives like Dave"), or a tease for the next episode. Never all of them at once.
+- **Subscribers:** recurring characters (Dave and his buddy).
+- 25-35 s, one story, only verified facts.
+
 ## One episode, step by step
 
 1. **Story** (68-85 words, about 26 s spoken). Order: absurd-sounding hook, the dumb idea, the friend mocks it,
    "But you see, in GTA 6..." with 2-3 facts you verified on the web today (if reputable sources disagree on a control, leave it out), a twist that pays off the hook, then one
-   short like-and-subscribe line that belongs to the joke. A new visible action for every phrase.
+   short like-and-subscribe line that belongs to the joke, with the one ask from the section above. A new visible action for every phrase.
 2. **Voice:** `vidiq_voiceover_generate`, voiceId `TX3LPaxmHKxFdv7VOQHJ` (Liam), `script` starting with `[excited]`,
    the same words as the episode text (say "GTA six", write "GTA 6" in the episode).
 3. **Timings:** `vidiq_edit_media` `op: transcribe_media` on the voiceover (1 credit), poll, put all `words` strings in a
