@@ -70,4 +70,8 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
 - Sounds (`sfx` in the episode, `[name, start, end?]`): engine, whoosh, bonk, slide, pop, ding, click, crash, mud, strain,
   splat, siren, thud, rev, horn. Music and the comedy stop (`drop: 'phrase'`) are made by `audio.py`.
 
+- 3D set: `city3d(x, c, t)` is an avenue with real depth (buildings on both sides, road into the sunset). Use a wider lens
+  (`cam({ f: 1100, ... })`), move the camera (z = dolly, yaw = orbit, pitch < 0 = look down) and draw actors and cars after it.
+  Owner, 13 December 2026: use 3D worlds in some shots, same style. Example: `demo/city3d_demo.js`.
+
 New sets, props or characters may be added to the engine when a story needs them.

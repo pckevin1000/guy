@@ -339,6 +339,63 @@ function swamp(x, c) {
   for (let i = 0; i < 60; i++) { const tx = -12 + rnd(i) * 24, tz = 0 + rnd(i + 77) * 9; if (Math.abs(tx) < 4.6 && tz > 2.4) continue; billboard(x, c, [tx, 0, tz], g => { for (let k = 0; k < 5; k++) line(g, [[0, 0], [(k - 2) * 0.07, 0.18 + rnd(i + k) * 0.18]], '#5d8f3a', 0.035); }); }
 }
 
+// ---------- set: 3D avenue (real depth: buildings on both sides, road into the sunset) ----------
+// Use a wider lens for this set, e.g. cam({ f: 1100, ... }). yaw orbits, pitch < 0 looks down. Draw actors after it.
+function mixHex(a, b, t) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, '0')).join(''); }
+const SIGNS = ['HOTEL', 'TACOS', 'SURF', 'DINER', 'ARCADE', 'ICE', 'MOTEL', 'RADIO'];
+function city3d(x, c, t = 0) {
+  const hz = c.cy + c.sy + c.f * Math.tan(c.pitch), vx = W / 2 + c.sx - c.f * Math.tan(c.yaw), HAZE = '#e4789b';
+  // sky, sun on the horizon, clouds
+  const g = x.createLinearGradient(0, hz - 1150, 0, hz);
+  ['#2e2168', '#7a3f9e', '#f2688f', '#ffc07a'].forEach((col, i) => g.addColorStop(i / 3, col));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const sg = x.createRadialGradient(vx, hz - 140, 20, vx, hz - 140, 560); sg.addColorStop(0, 'rgba(255,240,190,.95)'); sg.addColorStop(0.3, 'rgba(255,185,110,.45)'); sg.addColorStop(1, 'rgba(255,150,120,0)');
+  x.fillStyle = sg; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#fff1c4'; x.beginPath(); x.arc(vx, hz - 140, 150, 0, 7); x.fill();
+  for (let i = 0; i < 6; i++) { const px = rnd(i) * 1500 - 200 - c.yaw * 700, py = hz - 620 - rnd(i + 9) * 380; x.fillStyle = 'rgba(255,215,230,.45)'; for (let k = 0; k < 5; k++) { x.beginPath(); x.ellipse(px + k * 46, py + Math.sin(k * 2) * 10, 70, 22 + rnd(i * 7 + k) * 18, 0, 0, 7); x.fill(); } }
+  // far skyline
+  for (let i = -16; i <= 16; i++) { const bx = i * 8, h = 6 + rnd(i + 90) * 16, z = c.z + 150; poly(x, c, [[bx, 0, z], [bx + 6, 0, z], [bx + 6, h, z], [bx, h, z]], '#9a4f8c'); }
+  // ground: sidewalk, road, curbs, tiles, lane marks
+  const z0g = c.z - 12, z1g = c.z + 150;
+  const flat = (x0, x1, col, y = 0, a = z0g, b = z1g) => poly(x, c, [[x0, y, a], [x1, y, a], [x1, y, b], [x0, y, b]], col);
+  flat(-60, 60, '#e0aaa4'); flat(-3.4, 3.4, '#463e56', 0.002); flat(-3.55, -3.35, '#fbe3d2', 0.004); flat(3.35, 3.55, '#fbe3d2', 0.004);
+  const first = Math.floor(c.z / 3) * 3;
+  for (let z = first + 60; z >= first - 6; z -= 3) {
+    flat(-0.09, 0.09, '#ffd34d', 0.006, z, z + 1.5);
+    [[-5.4, -3.55], [3.55, 5.4]].forEach(([a, b]) => flat(a, b, 'rgba(120,60,80,.3)', 0.006, z, z + 0.05));
+  }
+  // blocks from far to near: buildings, shop fronts, lamps and palms
+  const kc = Math.floor(c.z / 7);
+  for (let k = kc + 13; k >= kc - 1; k--) {
+    const z = k * 7, d = 5.6, fog = clamp((z - c.z - 14) / 85) * 0.72, F = col => mixHex(col, HAZE, fog), near = z - c.z < 48;
+    [-1, 1].forEach(s => {
+      const seed = k * 2 + (s > 0 ? 1 : 0), xi = s * 5.4, xo = s * 11.4, h = 4.2 + rnd(seed + 31) * 5.6, col = BCOL[((seed * 5) % 6 + 6) % 6];
+      const ink = near ? INK : null;
+      const win = (pts, key) => poly(x, c, pts, F(rnd(key) > 0.45 ? '#ffe9a8' : '#4b6aa8'), F('#ffffff'), 0.05);
+      // front face (towards the camera)
+      if (c.z < z) {
+        poly(x, c, [[xi, 0, z], [xo, 0, z], [xo, h, z], [xi, h, z]], F(col), ink, 0.05);
+        if (near) for (let r = 2.2; r < h - 0.9; r += 1.35) for (let q = 0.5; q < 5.4; q += 1.7) win([[xi + s * q, r, z - 0.02], [xi + s * (q + 1.05), r, z - 0.02], [xi + s * (q + 1.05), r + 0.8, z - 0.02], [xi + s * q, r + 0.8, z - 0.02]], seed * 13 + r * 3 + q);
+      }
+      // side face along the road, a bit darker so the block reads as solid
+      poly(x, c, [[xi, 0, z], [xi, 0, z + d], [xi, h, z + d], [xi, h, z]], F(mixHex(col, '#3a1850', 0.28)), ink, 0.05);
+      poly(x, c, [[xi, h, z], [xi, h, z + d], [xi, h + 0.28, z + d], [xi, h + 0.28, z]], F('#fff1e2'), ink, 0.035);
+      const w = xi - s * 0.02;
+      if (near) {
+        for (let r = 2.6; r < h - 0.8; r += 1.35) for (let q = 0.45; q < 4.6; q += 1.7) win([[w, r, z + q], [w, r, z + q + 1.05], [w, r + 0.8, z + q + 1.05], [w, r + 0.8, z + q]], seed * 7 + r + q);
+        poly(x, c, [[w, 0.35, z + 0.6], [w, 0.35, z + 3.4], [w, 1.55, z + 3.4], [w, 1.55, z + 0.6]], F('#7fe0ff'), ink, 0.045);
+        poly(x, c, [[w, 0, z + 4.0], [w, 0, z + 5.1], [w, 1.75, z + 5.1], [w, 1.75, z + 4.0]], F('#5b3560'), F('#ffffff'), 0.06);
+        for (let a = 0; a < 6; a++) { const az = z + 0.4 + a * 0.55; poly(x, c, [[w, 2.15, az], [w, 2.15, az + 0.55], [xi - s * 0.85, 1.72, az + 0.55], [xi - s * 0.85, 1.72, az]], F(a % 2 ? '#fff6ea' : '#ff5c8a'), ink, 0.02); }
+      }
+      if (near && rnd(seed + 7) > 0.4) billboard(x, c, [xi - s * 0.75, 3.1, z + 2.4], g2 => { const word = SIGNS[((seed % 8) + 8) % 8]; const bw = 0.34 + word.length * 0.2; g2.beginPath(); g2.roundRect(-bw / 2, -0.3, bw, 0.6, 0.14); g2.fillStyle = '#1d1038'; g2.fill(); g2.lineWidth = 0.07; g2.strokeStyle = s > 0 ? '#4fe3d8' : '#ff4f86'; g2.stroke(); g2.scale(0.01, -0.01); g2.font = '700 32px P'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = '#fff6b0'; g2.fillText(word, 0, 2); });
+    });
+    [-1, 1].forEach(s => {
+      if (((k % 2) + 2) % 2) billboard(x, c, [s * 3.75, 0, z + 2.0], g2 => { line(g2, [[0, 0], [0, 3.1]], F('#2b2338'), 0.11); line(g2, [[0, 3.1], [-s * 0.5, 3.2]], F('#2b2338'), 0.09); ell(g2, -s * 0.55, 3.1, 0.17, 0.13, '#fff3b0', INK, 0.025); ell(g2, -s * 0.55, 3.1, 0.5, 0.45, 'rgba(255,240,170,.22)'); });
+      else palm(x, c, s * 4.5, z + 6.3, 3.4 + rnd(k * 3 + s) * 1.3, k * 5 + s + 400);
+    });
+  }
+}
+
 // ---------- vehicles ----------
 const PROFILE = [[-2.1, 0.34], [-2.22, 0.74], [-2.08, 1.0], [-1.25, 1.04], [-1.12, 0.96], [0.72, 0.96], [0.95, 1.02], [1.9, 0.86], [2.22, 0.68], [2.22, 0.4], [1.95, 0.3], [-1.9, 0.3]];
 function car(x, c, o) {
