@@ -1,0 +1,53 @@
+{
+ "_note": "Real sounds only. id = vidIQ soundEffectId (compose audioUrl 'sfx://<id>'). Library sounds are free; sfx_ ids were generated once (2 credits) and are reused. A cue with no entry stays silent.",
+ "sounds": {
+  "whoosh": {
+   "id": "whoosh-short-mid-01",
+   "volume": 0.5
+  },
+  "slide": {
+   "id": "whoosh-short-low-01",
+   "volume": 0.5
+  },
+  "pop": {
+   "id": "pop-drop-01",
+   "volume": 0.6
+  },
+  "click": {
+   "id": "click-switch-01",
+   "volume": 0.5
+  },
+  "ding": {
+   "id": "ding-confirmation-02",
+   "volume": 0.45
+  },
+  "bonk": {
+   "id": "fun-bonk-01",
+   "volume": 0.6
+  },
+  "crash": {
+   "id": "boom-rock-impact-01",
+   "volume": 0.6
+  },
+  "thud": {
+   "id": "boom-rock-impact-01",
+   "volume": 0.45
+  },
+  "splat": {
+   "id": "fun-cartoon-splat-01",
+   "volume": 0.5
+  },
+  "mud": {
+   "id": "fun-cartoon-splat-01",
+   "volume": 0.4
+  },
+  "engine": {
+   "id": "sfx_bbkbgfuwvn0hmo88rwhaaokz",
+   "volume": 0.6
+  },
+  "rev": {
+   "id": "sfx_bbkbgfuwvn0hmo88rwhaaokz",
+   "volume": 0.6
+  }
+ }
+}

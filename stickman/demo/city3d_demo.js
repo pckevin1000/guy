@@ -29,5 +29,5 @@ episode({
     } };
   } },
   ],
-  sfx: () => [['whoosh', 0.1], ['pop', 1.0], ['whoosh', 2.55], ['ding', 2.8], ['whoosh', 4.6], ['engine', 4.7, 6.9], ['horn', 5.9]],
+  sfx: () => [['whoosh', 2.6], ['whoosh', 4.6], ['engine', 4.7]],
 });

@@ -48,12 +48,13 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
    2-4 s per shot; vary wide shot, close-up and insert; the first frame must already show the action.
 5. **Check:** `python3 make.py episodes/NNN_name.js --sheet`, look at the PNG (Read tool), fix overlaps, empty frames,
    characters out of frame and hidden payoffs, check again. Make the thumbnail frame (see above) and look at it too.
-6. **Build:** `python3 make.py episodes/NNN_name.js --voice` writes `out/NNN_name.mp4` (sound turned down for the voice).
-7. **Publish the file:** commit the episode, its timings and the mp4 on branch `stickman` and push. The file is then at
+6. **Build:** `python3 make.py episodes/NNN_name.js --voice` writes `out/NNN_name.mp4` (no sound) and
+   `out/NNN_name.sfx.json` (the real sound effects for compose).
+7. **Publish the file:** commit the episode, its timings, the mp4 and the sfx list on branch `stickman` and push. The file is then at
    `https://raw.githubusercontent.com/pckevin1000/guy/stickman/stickman/out/NNN_name.mp4`.
 8. **Add the voice:** `vidiq_compose`, format vertical, `captions: {style: 'none'}` (captions are already drawn),
    `voiceover: {audioUrl: <voiceover mcpJobId>, volume: 1}`, one video scene with that URL, `duration` = the duration
-   printed by make.py, `keepNativeAudio: true` (music and sound effects). If compose cannot read the raw URL, import it
+   printed by make.py, `soundEffects` = the list in `out/NNN_name.sfx.json`, passed as it is. If compose cannot read the raw URL, import it
    with `vidiq_video_upload` (free) and use the returned videoUrl.
 
 ## Engine (engine.js)
@@ -67,8 +68,12 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
 - Vehicles: `car(x, c, {x, z, y, h, spin, shake, door, driver, lights, col, dark, stripe})`, `scooter(x, c, x, z, {rot, y})`.
 - Effects: `burst`, `dizzyStars`, `puffs`, `splash`, `speedLines`, `subscribe`, shapes `ell`, `line`, `path`, `star`, `poly`.
 - World: x to the right, y up, z away from the camera; the road is z 3 to 10, buildings at z 14.
-- Sounds (`sfx` in the episode, `[name, start, end?]`): engine, whoosh, bonk, slide, pop, ding, click, crash, mud, strain,
-  splat, siren, thud, rev, horn. Music and the comedy stop (`drop: 'phrase'`) are made by `audio.py`.
+- **Sound (owner, 13 December 2026: no cheap computer-made sounds).** Only real sounds: the free vidIQ library and a few
+  generated once and reused, mapped in `sounds.json`. Never use `audio.py` (its synth music and effects were rejected) and
+  no synth music bed. `sfx` in the episode is `[name, second]`; use few, well-placed sounds (compose takes at most 24).
+  Names with a sound: whoosh, slide, pop, click, ding, bonk, crash, thud, splat, mud, engine, rev (car). For another sound,
+  search `vidiq_sound_effect_search` first; only if it is not there, make it once with `vidiq_sound_effect_generate`
+  (2 credits per 3 s) and add its id to `sounds.json`.
 
 - 3D set: `city3d(x, c, t)` is an avenue with real depth (buildings on both sides, road into the sunset). Use a wider lens
   (`cam({ f: 1100, ... })`), move the camera (z = dolly, yaw = orbit, pitch < 0 = look down) and draw actors and cars after it.

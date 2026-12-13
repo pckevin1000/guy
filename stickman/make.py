@@ -3,8 +3,7 @@
   python3 make.py episodes/001_car_door.js --sheet            contact sheet of one frame per 1.3 s (check it by eye)
   python3 make.py episodes/001_car_door.js --sheet 0 2.5 9    contact sheet of chosen seconds
   python3 make.py episodes/001_car_door.js --thumb 2          thumbnail frame at that second, to out/<name>_thumb.jpg
-  python3 make.py episodes/001_car_door.js                    silent-voice version with full music and sound effects
-  python3 make.py episodes/001_car_door.js --voice            same, sound turned down so the Liam voice fits on top
+  python3 make.py episodes/001_car_door.js                    silent video plus out/<name>.sfx.json for vidiq_compose
 Word timings are read from <episode>.timings.json when that file exists (see timings.py)."""
 import json, os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,11 +37,26 @@ elif '--thumb' in sys.argv:
     out = os.path.join(HERE, 'out', f'{name}_thumb.jpg'); shutil.move(os.path.join(work, f's_{t}.jpg'), out)
     print('thumb', out, f'{os.path.getsize(out) / 1e3:.0f} KB')
 else:
-    voice = '--voice' in sys.argv
-    video, wav = os.path.join(work, 'v.mp4'), os.path.join(work, 'a.wav')
+    # No sound is made here (owner, 13 December 2026: the computer-made sounds were cheap). The video is silent; the
+    # voice and real sound effects are added by vidiq_compose, using the list written next to the video.
+    video = os.path.join(work, 'v.mp4')
     node('video', video)
-    subprocess.run(['python3', os.path.join(HERE, 'audio.py'), meta, wav, '0.42' if voice else '1.0'], check=True)
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     out = os.path.join(HERE, 'out', f'{name}.mp4')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', out], check=True)
-    print('video', out, f'{os.path.getsize(out) / 1e6:.1f} MB', 'duration', json.load(open(meta))['dur'])
+    shutil.move(video, out)
+    lib = json.load(open(os.path.join(HERE, 'sounds.json')))
+    m = json.load(open(meta))
+    cues, missing = [], set()
+    for cue in m['sfx']:
+        s = lib['sounds'].get(cue[0])
+        if not s: missing.add(cue[0]); continue
+        if 0 <= cue[1] < m['dur']: cues.append({'audioUrl': 'sfx://' + s['id'], 'atSeconds': round(cue[1], 2), 'volume': s['volume'], 'cue': cue[0]})
+    # vidiq_compose takes at most 24 sounds: drop the small ones first
+    for small in ['click', 'pop', 'ding', 'whoosh']:
+        while len(cues) > 24 and any(c['cue'] == small for c in cues):
+            cues.pop(max(i for i, c in enumerate(cues) if c['cue'] == small))
+    cues = [{k: v for k, v in c.items() if k != 'cue'} for c in sorted(cues, key=lambda c: c['atSeconds'])][:24]
+    sfx_file = os.path.join(HERE, 'out', f'{name}.sfx.json')
+    json.dump(cues, open(sfx_file, 'w'))
+    print('video', out, f'{os.path.getsize(out) / 1e6:.1f} MB', 'duration', m['dur'])
+    print('soundEffects', sfx_file, len(cues), 'cues', ('no sound for: ' + ', '.join(sorted(missing))) if missing else '')
