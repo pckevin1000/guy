@@ -7,6 +7,8 @@ const main = cv.getContext('2d');
 const layer = document.createElement('canvas'); layer.width = W; layer.height = H;
 const lx = layer.getContext('2d');
 const INK = '#171219';
+let LIGHT = null; // a world may set this: {x, y, col:[r,g,b], rays, bloom, top, bot} for the light shader (worlds.js)
+let RIM = null; // a world may set this: a coloured edge light on every character in that frame
 
 // ---------- words and timing ----------
 let WORDS = [], DUR = 0, SHOTS = [], CHUNKS = [];
@@ -241,6 +243,8 @@ function guy(x, o) {
   x.bezierCurveTo(-0.31, 0.75, -0.33, 1.05, -0.22, 1.17); x.closePath();
   const gr = x.createLinearGradient(-0.3, 0, 0.3, 0); gr.addColorStop(0, st.shade); gr.addColorStop(0.45, st.shirt); gr.addColorStop(1, st.shirt);
   x.fillStyle = gr; x.fill(); x.strokeStyle = INK; x.lineWidth = 0.04; x.stroke();
+  x.save(); x.clip(); ell(x, 0, 1.17, 0.25, 0.085, 'rgba(30,8,45,.3)'); ell(x, 0.02, 0.53, 0.4, 0.11, 'rgba(30,8,45,.24)'); ell(x, -0.3, 0.82, 0.12, 0.42, 'rgba(30,8,45,.18)'); ell(x, 0.17, 0.93, 0.055, 0.2, 'rgba(255,255,255,.2)', null, 0, 0.12); x.restore();
+  if (RIM) { x.save(); x.globalAlpha = 0.75; line(x, [[0.25, 1.11], [0.285, 0.86], [0.255, 0.6]], RIM, 0.04); line(x, [[-0.21, 1.14], [-0.05, 1.19], [0.19, 1.15]], RIM, 0.022); x.restore(); }
   if (st.print) { [[-0.14, 0.96], [0.15, 0.86], [-0.08, 0.68], [0.13, 0.66]].forEach((p, i) => { for (let k = 0; k < 4; k++) ell(x, p[0] + Math.cos(k * 1.57 + i) * 0.035, p[1] + Math.sin(k * 1.57 + i) * 0.035, 0.042, 0.016, '#fff4d6', null, 0, k * 1.57 + i); });
     line(x, [[-0.1, 1.18], [0, 1.02], [0.1, 1.18]], INK, 0.026); }
   if (st.badge) { star(x, -0.12, 0.96, 0.07, '#ffd34d', INK, 0.014); x.fillStyle = '#141c38'; x.fillRect(-0.29, 0.62, 0.58, 0.07); x.fillStyle = '#ffd34d'; x.fillRect(-0.05, 0.62, 0.1, 0.07); }
@@ -252,6 +256,8 @@ function guy(x, o) {
   if (o.tilt) { x.translate(0, 1.2); x.rotate(o.tilt); x.translate(0, -1.2); }
   const hg = x.createRadialGradient(-0.12, 1.7, 0.05, 0, 1.56, 0.48); hg.addColorStop(0, '#ffffff'); hg.addColorStop(1, '#e4dfe9');
   ell(x, 0, 1.56, 0.42, 0.405, hg, INK, 0.052);
+  x.save(); x.beginPath(); x.ellipse(0, 1.56, 0.42, 0.405, 0, 0, 7); x.clip(); x.beginPath(); x.rect(-1, 0.6, 2, 2); x.ellipse(0.085, 1.625, 0.43, 0.415, 0, 0, 7); x.fillStyle = 'rgba(104,80,170,.22)'; x.fill('evenodd'); ell(x, 0.2, 1.83, 0.095, 0.05, 'rgba(255,255,255,.95)', null, 0, -0.6); ell(x, 0.08, 1.9, 0.028, 0.02, 'rgba(255,255,255,.9)'); x.restore();
+  if (RIM) { x.save(); x.beginPath(); x.ellipse(0, 1.56, 0.42, 0.405, 0, 0, 7); x.clip(); x.globalAlpha = 0.7; x.strokeStyle = RIM; x.lineWidth = 0.1; x.beginPath(); x.ellipse(-0.07, 1.6, 0.42, 0.405, 0, -1.1, 1.0); x.stroke(); x.restore(); }
   face(x, o);
   if (o.shades !== undefined) { const dy = (1 - easeOut(o.shades)) * 0.45; [-1, 1].forEach(s => { path(x, [[s * 0.05, 1.67 + dy], [s * 0.3, 1.68 + dy], [s * 0.26, 1.52 + dy], [s * 0.09, 1.52 + dy]], '#14141c', INK, 0.022); line(x, [[s * 0.11, 1.64 + dy], [s * 0.17, 1.58 + dy]], 'rgba(255,255,255,.7)', 0.022); }); line(x, [[-0.06, 1.65 + dy], [0.06, 1.65 + dy]], INK, 0.03); }
   hat(x, st);
@@ -728,8 +734,9 @@ function car(x, c, o) {
   return proj(c, P(0, 0.7, -W2));
 }
 function shadow(x, c, px, pz, r = 0.5) {
-  const pts = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; pts.push([px + Math.cos(a) * r, 0.012, pz + Math.sin(a) * r * 0.55]); }
-  poly(x, c, pts, 'rgba(30,8,40,.3)');
+  const soft = (cx, cz, rx, rz, a) => { if (depth(c, [cx, 0, cz]) < 0.8) return; const p = proj(c, [cx, 0, cz]), ex = proj(c, [cx + rx, 0, cz]), ez = proj(c, [cx, 0, cz - rz]), w = Math.max(2, Math.abs(ex[0] - p[0])), h = Math.max(1, Math.abs(ez[1] - p[1])); x.save(); x.translate(p[0], p[1]); x.scale(1, h / w); const g = x.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(28,6,40,${a})`); g.addColorStop(0.55, `rgba(28,6,40,${a * 0.7})`); g.addColorStop(1, 'rgba(28,6,40,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, w, 0, 7); x.fill(); x.restore(); };
+  soft(px - r * 0.9, pz + r * 0.25, r * 2.1, r * 0.75, 0.2);
+  soft(px, pz, r * 1.15, r * 0.62, 0.45);
 }
 function actor(x, c, px, pz, o, py = 0) {
   if (!o.noShadow) shadow(x, c, px, pz, 0.45);
@@ -883,11 +890,12 @@ function episode(ep) {
     const lt = t - start, k = clamp(lt / (end - start));
     const r = s.draw(t, lt, k);
     main.setTransform(1, 0, 0, 1, 0, 0);
-    lx.clearRect(0, 0, W, H); r.bg(lx);
+    lx.clearRect(0, 0, W, H); RIM = null; LIGHT = null; r.bg(lx);
     main.filter = s.blur ? `blur(${s.blur}px)` : 'none';
     main.drawImage(layer, 0, 0);
     main.filter = 'none';
     r.fg(main);
+    if (LIGHT && window.postFx) window.postFx(main, LIGHT);
     const v = main.createRadialGradient(540, 920, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(20,0,30,0)'); v.addColorStop(1, 'rgba(20,0,30,.45)');
     main.fillStyle = v; main.fillRect(0, 0, W, H);
     if (s.captions !== false) captions(main, t);

@@ -18,6 +18,14 @@ keeps getting better." This section wins over "keep the engine, add a set only w
 - **A new world every time.** Never the same world as any of the last 5 episodes. Ready in `worlds.js`: `beach3d`, `rooftop3d`,
   `bayou3d`, `winter3d`, `funfair3d`, `studio3d`; in `engine.js`: `street`, `swamp`, `city3d`, `vice3d` (war). When the story
   plays somewhere else, build that world and add it to `worlds.js`. Sub war episodes move the fight to a new place each time.
+- **How to film in a world:** `beach3d`, `rooftop3d`, `bayou3d`, `winter3d`, `funfair3d` and `studio3d` each have a front
+  layer: `beachFront`, `rooftopFront`, `bayouFront`, `winterFront`, `funfairFront`, `studioFront`. Draw the world in `bg`,
+  then the actors, then `...Front(x, t)` as the last thing in `fg`. Camera that fits:
+  `cam({ x: 0, y: 1.7, z: 0.3, pitch: -0.03, f: 1100, cy: 1040 })`, actors at `z` 4.2 to 5.5, `|x| < 1.6`. No extra `blur`
+  on a world shot, so the details stay sharp.
+- **Light:** every world sets `LIGHT` (light shafts, glow and colour grading, a WebGL pass in `worlds.js`) and `RIM` (rim
+  light on the characters). Nothing to call. Rendering takes about 0.15 s a frame, so start a render of more than 45 s of
+  video in the background and wait for it, or the command times out.
 - **New movement every time.** At least one gag, prop or camera move that no earlier episode had.
 - **Better than the last one.** Before building, look at the previous episode's frames, name one weak point (empty space, stiff
   pose, flat shot, slow moment) and fix that kind of thing in the new one.
