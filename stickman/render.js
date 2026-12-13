@@ -13,6 +13,7 @@ const { spawn } = require('child_process');
   await page.evaluate(async () => { await document.fonts.load('700 90px P'); });
   if (timings !== '-') await page.addScriptTag({ content: 'window.TIMINGS=' + fs.readFileSync(timings, 'utf8') });
   await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8') });
+  await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'worlds.js'), 'utf8') });
   await page.addScriptTag({ content: fs.readFileSync(epFile, 'utf8') });
   const meta = await page.evaluate(() => window.META);
   if (!meta) { console.error('episode did not call episode()'); process.exit(1); }

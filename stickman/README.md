@@ -9,6 +9,24 @@ Genre reference: one-story stickman Shorts such as "Ricks Clips". Copy the genre
 Never use game footage, Rockstar art or logos, other creators' material, or AI-generated video. Everything here is drawn and
 synthesized by this code.
 
+## Always different, always better (owner, 13 December 2026)
+
+"Always different videos, not the same city or buildings every time, original videos and animations, beautiful like the sub war
+video. It must always be cool. It has to feel like a professional YouTube account where effort goes into every video, and it
+keeps getting better." This section wins over "keep the engine, add a set only when the story needs it".
+
+- **A new world every time.** Never the same world as any of the last 5 episodes. Ready in `worlds.js`: `beach3d`, `rooftop3d`,
+  `bayou3d`, `winter3d`, `funfair3d`, `studio3d`; in `engine.js`: `street`, `swamp`, `city3d`, `vice3d` (war). When the story
+  plays somewhere else, build that world and add it to `worlds.js`. Sub war episodes move the fight to a new place each time.
+- **New movement every time.** At least one gag, prop or camera move that no earlier episode had.
+- **Better than the last one.** Before building, look at the previous episode's frames, name one weak point (empty space, stiff
+  pose, flat shot, slow moment) and fix that kind of thing in the new one.
+- **Professional or nothing.** Depth, moving background, expressive faces, clean readable text, real sounds. If a shot looks
+  cheap on the contact sheet, redo it.
+- **Sub war tools:** `subCounter(x, k, n)` shows the real subscriber number of that day, `roster(x, k, daveNames, gioNames)`
+  shows up to 20 real commenters per team, `crowd(x, c, t, names, style, x0, x1, z0, z1)` draws them as a named army.
+  Demo of all of this: `demo/worlds_demo.js` (never uploaded).
+
 ## Keep them watching (owner, 12 December 2026)
 
 The owner wants as many views, subscribers, comments and shares as possible, and viewers who stay to the end. Every episode:
