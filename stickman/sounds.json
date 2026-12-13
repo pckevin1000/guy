@@ -48,6 +48,38 @@
   "rev": {
    "id": "sfx_bbkbgfuwvn0hmo88rwhaaokz",
    "volume": 0.6
+  },
+  "war": {
+   "id": "sfx_ugsn0sg22zzyu0se2mpr54ul",
+   "volume": 0.3
+  },
+  "siren": {
+   "id": "sfx_kt39ay8sbhov73y7h7grz4z8",
+   "volume": 0.55
+  },
+  "squawk": {
+   "id": "sfx_djhjinqf5adgupjd3tbbyngn",
+   "volume": 0.7
+  },
+  "boom": {
+   "id": "boom-explosion-crunch-01",
+   "volume": 0.6
+  },
+  "bell": {
+   "id": "ding-bell-heavy-01",
+   "volume": 0.6
+  },
+  "horn": {
+   "id": "fun-airhorn-01",
+   "volume": 0.35
+  },
+  "punch": {
+   "id": "boom-punch-01",
+   "volume": 0.6
+  },
+  "ooh": {
+   "id": "reaction-crowd-ooh-01",
+   "volume": 0.5
   }
  }
 }
