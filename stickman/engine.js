@@ -154,6 +154,7 @@ function face(x, o) {
   ell(x, mx - 0.27, hy - 0.08, 0.06, 0.036, 'rgba(255,110,140,.45)');
   ell(x, mx + 0.27, hy - 0.08, 0.06, 0.036, 'rgba(255,110,140,.45)');
   if (m === 'sleep') { [-1, 1].forEach(s => line(x, [[s * ex - 0.08, ey], [s * ex, ey - 0.055], [s * ex + 0.08, ey]], INK, 0.038)); ell(x, mx, hy - 0.2, 0.045, 0.055, '#4a0f1c', INK, 0.022); }
+  if (m === 'stare') { eyes(1.25, 0.024); line(x, [[mx - 0.12, hy - 0.18], [mx, hy - 0.195], [mx + 0.12, hy - 0.18]], INK, 0.03); }
   if (m === 'neutral') { eyes(1); brow(-1, 0.15, 0.15); brow(1, 0.15, 0.15); line(x, [[mx - 0.07, hy - 0.17], [mx + 0.07, hy - 0.17]], INK, 0.034); }
   if (m === 'happy') { eyes(1); brow(-1, 0.18, 0.17); brow(1, 0.18, 0.17); openMouth(0.13, 0.09); }
   if (m === 'smug') {
@@ -196,6 +197,12 @@ function hat(x, st) {
     [-1, 1].forEach(s => { [[0.36, 0.14], [0.4, 0.02], [0.33, 0.25]].forEach(p => ell(x, s * p[0], hy + p[1], 0.1, 0.09, st.hatCol, INK, 0.026)); });
     line(x, [[-0.06, hy + 0.39], [0.02, hy + 0.53], [0.12, hy + 0.47]], st.hatCol, 0.045);
   }
+  if (st.hat === 'straw') {
+    ell(x, 0, hy + 0.29, 0.62, 0.115, st.hatCol, INK, 0.032);
+    x.beginPath(); x.moveTo(-0.3, hy + 0.31); x.bezierCurveTo(-0.3, hy + 0.62, 0.3, hy + 0.62, 0.3, hy + 0.31); x.quadraticCurveTo(0, hy + 0.25, -0.3, hy + 0.31); x.fillStyle = st.hatCol; x.fill(); x.strokeStyle = INK; x.lineWidth = 0.032; x.stroke();
+    line(x, [[-0.29, hy + 0.36], [0, hy + 0.31], [0.29, hy + 0.36]], '#c8243a', 0.075);
+  }
+  if (st.mustache) [-1, 1].forEach(s => { x.beginPath(); x.moveTo(0, hy - 0.095); x.quadraticCurveTo(s * 0.11, hy - 0.07, s * 0.2, hy - 0.1); x.quadraticCurveTo(s * 0.27, hy - 0.12, s * 0.31, hy - 0.05); x.quadraticCurveTo(s * 0.29, hy - 0.16, s * 0.17, hy - 0.145); x.quadraticCurveTo(s * 0.08, hy - 0.135, 0, hy - 0.12); x.closePath(); x.fillStyle = '#5a3a20'; x.fill(); x.strokeStyle = INK; x.lineWidth = 0.014; x.stroke(); });
   if (st.specs) {
     const ey = hy + 0.035;
     [-1, 1].forEach(s => ell(x, s * 0.155, ey, 0.125, 0.125, 'rgba(190,230,255,.18)', INK, 0.028));
@@ -247,6 +254,7 @@ function guy(x, o) {
   if (RIM) { x.save(); x.globalAlpha = 0.75; line(x, [[0.25, 1.11], [0.285, 0.86], [0.255, 0.6]], RIM, 0.04); line(x, [[-0.21, 1.14], [-0.05, 1.19], [0.19, 1.15]], RIM, 0.022); x.restore(); }
   if (st.print) { [[-0.14, 0.96], [0.15, 0.86], [-0.08, 0.68], [0.13, 0.66]].forEach((p, i) => { for (let k = 0; k < 4; k++) ell(x, p[0] + Math.cos(k * 1.57 + i) * 0.035, p[1] + Math.sin(k * 1.57 + i) * 0.035, 0.042, 0.016, '#fff4d6', null, 0, k * 1.57 + i); });
     line(x, [[-0.1, 1.18], [0, 1.02], [0.1, 1.18]], INK, 0.026); }
+  if (st.stripes) { x.save(); x.beginPath(); x.rect(-0.27, 0.56, 0.54, 0.6); x.clip(); for (let px = -0.24; px < 0.3; px += 0.11) line(x, [[px, 0.54], [px, 1.2]], '#fff6ea', 0.036); x.restore(); [1.02, 0.88, 0.74].forEach(y => ell(x, 0, y, 0.02, 0.02, '#ffd34d', INK, 0.01)); }
   if (st.badge) { star(x, -0.12, 0.96, 0.07, '#ffd34d', INK, 0.014); x.fillStyle = '#141c38'; x.fillRect(-0.29, 0.62, 0.58, 0.07); x.fillStyle = '#ffd34d'; x.fillRect(-0.05, 0.62, 0.1, 0.07); }
   if (st.phones) { line(x, [[-0.2, 1.17], [0, 1.0], [0.2, 1.17]], '#222', 0.045); ell(x, -0.2, 1.13, 0.07, 0.085, '#ffdb4d', INK, 0.024); ell(x, 0.2, 1.13, 0.07, 0.085, '#ffdb4d', INK, 0.024); }
   if (o.style === 'biker') line(x, [[0, 1.16], [0, 0.56]], '#cfd3dd', 0.022);
@@ -835,14 +843,14 @@ function subscribe(x, k, px = 520, py = 1370) {
 }
 
 // ---------- captions ----------
-function buildChunks() {
+function buildChunks(maxWords = 3, maxChars = 13) {
   const out = []; let cur = [];
-  const flush = () => { if (cur.length) out.push({ s: WORDS[cur[0]].s, e: WORDS[cur[cur.length - 1]].e, text: cur.map(i => WORDS[i].w.replace(/"/g, '')).join(' ') }); cur = []; };
+  const flush = () => { if (cur.length) out.push({ s: WORDS[cur[0]].s, e: WORDS[cur[cur.length - 1]].e, col: WORDS[cur[0]].col, text: cur.map(i => WORDS[i].w.replace(/"/g, '')).join(' ') }); cur = []; };
   WORDS.forEach((o, i) => {
     cur.push(i);
     const len = cur.map(j => WORDS[j].w).join(' ').length;
     const next = WORDS[i + 1] ? WORDS[i + 1].w.length : 0;
-    if (/[.!?,:]"?$/.test(o.w) || cur.length >= 3 || len + next > 13 || SHOTS.some(s => idx(s.from) === i + 1)) flush();
+    if (/[.!?,:]"?$/.test(o.w) || cur.length >= maxWords || len + next > maxChars || (WORDS[i + 1] && WORDS[i + 1].col !== o.col) || SHOTS.some(s => idx(s.from) === i + 1)) flush();
   });
   flush();
   return out;
@@ -853,14 +861,14 @@ function captions(x, t) {
   const k = back((t - ch.s + 0.05) / 0.14);
   x.save(); x.translate(520, 1310); x.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
   x.font = '700 92px P'; x.textAlign = 'center'; x.lineJoin = 'round';
-  x.lineWidth = 22; x.strokeStyle = '#000'; x.strokeText(ch.text, 0, 0); x.fillStyle = '#fff'; x.fillText(ch.text, 0, 0);
+  x.lineWidth = 22; x.strokeStyle = '#000'; x.strokeText(ch.text, 0, 0); x.fillStyle = ch.col || '#fff'; x.fillText(ch.text, 0, 0);
   x.restore();
 }
 
 // ---------- headline ----------
 // Big words over the first 3 seconds, so the opening frames work as a thumbnail. Full size from frame 0.
-function headline(x, t, text) {
-  const a = clamp((3 - t) / 0.25); if (!a) return;
+function headline(x, t, text, end = 3) {
+  const a = clamp((end - t) / 0.25); if (!a) return;
   x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   text.split('\n').forEach((line, i) => {
     let size = 170; x.font = `700 ${size}px P`;
@@ -877,7 +885,8 @@ function episode(ep) {
   WORDS = buildWords(ep.text);
   SHOTS = ep.shots;
   DUR = lastEnd() + (ep.tail || 1.2);
-  CHUNKS = buildChunks();
+  (ep.colors || []).forEach(([phrase, col]) => { const i0 = idx(phrase), n = phrase.split(' ').filter(Boolean).length; for (let i = i0; i < i0 + n; i++) WORDS[i].col = col; });
+  CHUNKS = buildChunks(ep.maxWords, ep.maxChars);
   window.META = {
     dur: DUR,
     shots: SHOTS.map((s, i) => ({ name: s.name, start: shotStart(i) })),
@@ -899,7 +908,7 @@ function episode(ep) {
     const v = main.createRadialGradient(540, 920, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(20,0,30,0)'); v.addColorStop(1, 'rgba(20,0,30,.45)');
     main.fillStyle = v; main.fillRect(0, 0, W, H);
     if (s.captions !== false) captions(main, t);
-    if (ep.title) headline(main, t, ep.title);
+    if (ep.title) headline(main, t, ep.title, ep.titleEnd);
     if (lt < 0.07 && i) { main.fillStyle = `rgba(255,255,255,${0.2 * (1 - lt / 0.07)})`; main.fillRect(0, 0, W, H); }
   };
 }

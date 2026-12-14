@@ -74,7 +74,7 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
    2-4 s per shot; vary wide shot, close-up and insert; the first frame must already show the action.
 5. **Check:** `python3 make.py episodes/NNN_name.js --sheet`, look at the PNG (Read tool), fix overlaps, empty frames,
    characters out of frame and hidden payoffs, check again. Make the thumbnail frame (see above) and look at it too.
-6. **Build:** `python3 make.py episodes/NNN_name.js --voice` writes `out/NNN_name.mp4` (no sound) and
+6. **Build:** `python3 make.py episodes/NNN_name.js` writes `out/NNN_name.mp4` (no sound) and
    `out/NNN_name.sfx.json` (the real sound effects for compose).
 7. **Publish the file:** commit the episode, its timings, the mp4 and the sfx list on branch `stickman` and push. The file is then at
    `https://raw.githubusercontent.com/pckevin1000/guy/stickman/stickman/out/NNN_name.mp4`.
@@ -82,6 +82,32 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
    `voiceover: {audioUrl: <voiceover mcpJobId>, volume: 1}`, one video scene with that URL, `duration` = the duration
    printed by make.py, `soundEffects` = the list in `out/NNN_name.sfx.json`, passed as it is. If compose cannot read the raw URL, import it
    with `vidiq_video_upload` (free) and use the returned videoUrl.
+
+## Story shorts (owner, 14 December 2026)
+
+"Videos like these, in my style, just as beautiful, with such things, worlds and voices." Now and then (1-2 a week) a story
+short between the normal episodes. Genre only (reference: fast one-story stickman shorts); never their characters, scripts,
+titles or shots. The model to copy is `episodes/s01_balloons.js`. All of these belong in every story short:
+
+- One original little story, 45-60 s, that opens on a riddle in the first second, pays it off, and ends so it runs straight
+  back into the first picture.
+- A new camera angle every 1-3 s: extreme close-up of a face, the crowd from high above, a macro of a prop (box, phone),
+  wide world shot. Blurred background behind close-ups (`blur`). Faces that act.
+- Rich worlds (several per video), crowds, things that move in front of and behind the actors.
+- Several voices (narrator, Dave, Gio, a guest), captions 1-2 words in a colour per speaker, real sound effects.
+
+**Tools:** `story.js` has `closeCam`, `jolt`, `makeSprite`/`stamp` (crowds of thousands), `balloon`, `horde`, `plaza`,
+`skyFull`, `floaters`, `gale`, `card` (a sign that pops in), `sparkle`. Episode options: `colors: [['phrase', '#hex']]`,
+`maxWords: 2`, `maxChars: 14`, `titleEnd: 1.6`, `tail: 0.5`.
+
+**Credits, and only for a video good enough to post (owner, 14 December 2026: no test videos with credits):**
+
+1. Write the episode, render the contact sheet and fix the picture first. This is free.
+2. Voices: `vidiq_voiceover_generate` with `dialogue` (1 credit per 100 characters). Used so far: narrator
+   `JBFqnCBsd6RMkjVDRZzb`, Dave `TX3LPaxmHKxFdv7VOQHJ`, Gio `IKne3meq5aSn9XLyUdCD`, salesman `N2lVS1w4EtoT3dr4eOWO`.
+   Audio tags such as `[smug]` or `[panicked]` go in front of a line.
+3. Transcribe (1 credit), `timings.py`, contact sheet again, full render (about 5 min for 47 s, so in the background).
+4. Commit, push, `vidiq_compose` (1 credit per started 4 s). A 47 s story short costs about 20 credits in total.
 
 ## Engine (engine.js)
 
