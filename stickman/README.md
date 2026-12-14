@@ -45,6 +45,9 @@ The owner wants as many views, subscribers, comments and shares as possible, and
 - **Watch again:** let the last picture run into the first.
 - **One ask at the end, rotate it:** an easy either-or question for comments ("Team Dave or team cop?"), or a share joke
   ("send this to the friend who drives like Dave"), or a tease for the next episode. Never all of them at once.
+- **Share ask in SUB WAR videos (owner, 14 December 2026):** from part 2 on, Dave also asks viewers to help him beat Gio:
+  send the video to a friend or share it on their Insta story. Say it, show it big as one more step, and put it in the
+  caption and the description. This comes on top of the subscribe and TEAM steps (an exception to "one ask").
 - **Subscribers:** recurring characters (Dave and his buddy).
 - 25-35 s, one story, only verified facts.
 
