@@ -15,11 +15,38 @@ const { spawn } = require('child_process');
   await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8') });
   await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'worlds.js'), 'utf8') });
   await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'story.js'), 'utf8') });
+  // Maravista plates (optional): MV_PLAN = plan.json, MV_PLATES = the folder mv_render.js wrote
+  const MV_PLAN = process.env.MV_PLAN, MV_PLATES = process.env.MV_PLATES;
+  if (MV_PLAN) {
+    await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'mvlib.js'), 'utf8') });
+    await page.addScriptTag({ content: 'window.MVPLAN=' + fs.readFileSync(MV_PLAN, 'utf8') });
+    const mf = path.join(MV_PLATES, 'marks.json');
+    await page.addScriptTag({ content: 'window.MVMARKS=' + (fs.existsSync(mf) ? fs.readFileSync(mf, 'utf8') : '{}') });
+    await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'mv.js'), 'utf8') });
+  }
   await page.addScriptTag({ content: fs.readFileSync(epFile, 'utf8') });
   const meta = await page.evaluate(() => window.META);
   if (!meta) { console.error('episode did not call episode()'); process.exit(1); }
   fs.writeFileSync(metaFile, JSON.stringify(meta));
-  const grab = t => page.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92).slice(23); }, t);
+  // load the plate frame(s) of the shot that is on screen at time t (a moving shot blends two neighbouring frames)
+  const have = new Set();
+  const loadPlate = async t => {
+    if (!MV_PLATES) return;
+    const sh = meta.shots; let i = 0; while (i + 1 < sh.length && t >= sh[i + 1].start) i++;
+    const end = sh[i + 1] ? sh[i + 1].start : meta.dur, dir = path.join(MV_PLATES, sh[i].name), inf = path.join(dir, 'info.json');
+    if (!fs.existsSync(inf)) { await page.evaluate(() => { window.PLATE_A = null; window.PLATE_B = null; }); return; }
+    const info = JSON.parse(fs.readFileSync(inf, 'utf8'));
+    const pos = info.still ? 0 : Math.max(0, Math.min(1, (t - sh[i].start) / (end - sh[i].start))) * (info.n - 1);
+    const a = Math.floor(pos), b = Math.min(info.n - 1, a + 1), f = pos - a;
+    const need = [a, b].map(j => path.join(dir, `f_${String(j).padStart(4, '0')}.jpg`));
+    for (const file of need) if (!have.has(file)) {
+      await page.evaluate(async ([file, b64]) => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); (window.PL = window.PL || {})[file] = im; }, [file, fs.readFileSync(file).toString('base64')]);
+      have.add(file);
+    }
+    await page.evaluate(([fa, fb, f, keep]) => { window.PLATE_A = window.PL[fa]; window.PLATE_B = window.PL[fb]; window.PLATE_F = f; for (const k of Object.keys(window.PL)) if (!keep.includes(k)) delete window.PL[k]; }, [need[0], need[1], f, need]);
+    for (const k of [...have]) if (!need.includes(k)) have.delete(k);
+  };
+  const grab = async t => { await loadPlate(t); return page.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92).slice(23); }, t); };
   if (mode === 'stills') {
     for (const t of times) fs.writeFileSync(path.join(out, `s_${t}.jpg`), Buffer.from(await grab(parseFloat(t)), 'base64'));
   } else {

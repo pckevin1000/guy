@@ -1,0 +1,9 @@
+{ "html": "maravista/Maravista_Studio_V3.html",
+  "shots": [
+    { "name": "palm", "place": "PALM", "light": 4, "weather": 0, "traffic": false, "freeze": true, "dur": 3.0, "fps": 6, "rim": "#ffb48a",
+      "cam": [ { "u": 0, "p": [68, 1.7, 33], "yaw": 0.83, "pitch": 0.0, "fov": 50 }, { "u": 1, "p": [66.9, 1.7, 31.9], "yaw": 0.83, "pitch": 0.0, "fov": 50 } ],
+      "marks": { "dave": [63.1, 29.6], "gio": [64.1, 28.4] } },
+    { "name": "pier", "place": "PIER", "light": 4, "weather": 0, "traffic": false, "freeze": true, "dur": 3.0, "fps": 6, "rim": "#ffb48a",
+      "cam": [ { "u": 0, "p": [120, 1.7, 67], "yaw": 3.142, "pitch": 0.05, "fov": 50 } ],
+      "marks": { "dave": [119.2, 61.0], "gio": [120.8, 60.2] } }
+  ] }
