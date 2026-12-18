@@ -1,0 +1,11 @@
+{ "out": "out/brand_banner.jpg", "W": 2048, "H": 1152, "quality": 0.94,
+  "plate": { "place": "PIER", "light": 4, "p": [120, 1.74, 64], "yaw": 3.1416, "pitch": 0.0, "fov": 48 },
+  "rim": "#ffb48a", "overlay": "banner",
+  "actors": [
+    { "style": "dave", "d": 7.8, "s": -3.1, "o": { "pose": "present", "mood": "happy", "look": [1, 0] } },
+    { "style": "buddy", "d": 7.8, "s": 3.1, "o": { "pose": "present", "mood": "happy", "look": [-1, 0] } }
+  ],
+  "flags": [
+    { "a": 0, "off": 1.0, "dir": 1, "len": 1.15, "hgt": 0.62, "top": 2.2, "col": "#22b8a8", "text": "DAVE", "ph": 0 },
+    { "a": 1, "off": -1.0, "dir": -1, "len": 1.15, "hgt": 0.62, "top": 2.2, "col": "#7b5cf0", "text": "GIO", "ph": 1.5 }
+  ] }

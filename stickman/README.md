@@ -172,3 +172,11 @@ textures inside). Episode 006 is the first one made in it. The stickmen stay 2D 
 - **Every video asks viewers to subscribe, comment and share**, not only the Sub War ones: a short ask at the end, in the voice of
   the video, with the three steps on screen (1 subscribe, 2 comment a concrete word or answer, 3 send it to one friend) and the
   same ask in the description. Promise nothing for sharing. Do not spoil the punchline: the ask comes after it.
+
+## Channel art (owner, 18 December 2026)
+
+Banner (2048x1152) and profile picture (800x800) are made in Maravista (the pier with the ferris wheel at sunset) with Dave and Gio on top.
+`node brand_art.js brand/banner.json` and `node brand_art.js brand/avatar.json` write `out/brand_banner.jpg` and `out/brand_avatar.png`
+(about 30 s each; the spec holds the camera, the actors, the flags and the text, so a new text or place is a one-line change). The text
+sits inside the YouTube safe area (1235x338 in the middle). The banner says SUB WAR and SUBSCRIBE & PICK A TEAM; after the battle, change
+the text in `brand_art.js` (overlay 'banner') and render again. The owner uploads the files himself in YouTube Studio (Customization, Branding).

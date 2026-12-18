@@ -1,0 +1,7 @@
+{ "out": "out/brand_avatar.png", "W": 800, "H": 800, "plateWidth": 2560, "crop": [560, 0, 1440, 1440], "final": [800, 800],
+  "plate": { "place": "PIER", "light": 4, "p": [120, 2.10, 64], "yaw": 3.1416, "pitch": 0.0, "fov": 40 },
+  "rim": "#ffb48a", "overlay": "none",
+  "actors": [
+    { "style": "dave", "d": 2.7, "s": -0.40, "o": { "pose": "idle", "mood": "happy", "look": [0.3, 0] } },
+    { "style": "buddy", "d": 2.7, "s": 0.40, "o": { "pose": "idle", "mood": "smug", "look": [-0.3, 0] } }
+  ] }
