@@ -135,3 +135,30 @@ titles or shots. The model to copy is `episodes/s01_balloons.js`. All of these b
   Owner, 13 December 2026: use 3D worlds in some shots, same style. Example: `demo/city3d_demo.js`.
 
 New sets, props or characters may be added to the engine when a story needs them.
+
+## Maravista, the owner's own 3D set (owner, 18 December 2026)
+
+The owner built his own 3D world, Maravista (65 film locations: Ocean Drive, Paradise Pier with the ferris wheel, the pirate
+quay, the Sunset Live stage, ...). The file is `maravista/Maravista_Studio_V3.html` (24.6 MB, three.js, credits for the
+textures inside). Episode 006 is the first one made in it. The stickmen stay 2D and are drawn on top of a rendered picture
+(a "plate") of the place, using the same camera, so they stand on the real ground.
+
+- `mv_scout.js out.png CODE [CODE...]` makes a contact sheet of the start view of each place (env `MV_LIGHT` 0-4). Place codes:
+  BLV, PIER, SHOP, CAFE, SURF, PALM, PORT, SKY, ..., SHOW (stage), QUAY (pirate ship pier), SKATE, JETTY ... (see
+  `window.VCS.places`). Lights: 0 day, 1 golden hour, 2 morning, 3 night, 4 sunset.
+- `mv_render.js plan.json outdir [shot...]` renders the plates in headless Chromium (SwiftShader, no GPU: about 20 s to load,
+  about 1 s a frame at 1080x1920, so a 40 s episode with two moving shots takes about 1 minute). Env `MV_SCALE` (0.3 for
+  quick checks), `MV_META` (the meta.json from render.js, gives every shot its real length). It also writes `marks.json`:
+  where each actor stands (x, z, ground height). Moving shots are rendered at `fps` 6 and blended between frames.
+- Plan file (`episodes/NNN.plan.json`): `scenes` = place, light, weather, rim colour, an `anchor` (p, yaw) and `marks`
+  (`{d, s}` = metres ahead of and to the right of the anchor, or `[x, z]`); `shots` = name, scene, `cam` keyframes
+  `{u, p, yaw, pitch, fov}`, optional per-shot `marks` that override the scene ones, `fps`, `dur`, `still`.
+  Check the distance of each mark from the camera: with a tight lens the actor is out of the frame (use a camera-relative
+  mark `d`, about 4.5 m for a close-up with fov 38).
+- In the episode: `mv('shot', k)` gives `{c, marks...}`; `bg: x => mvPlate(x, m)`; `mvActor(x, m, 'mark', opts, dx, dz)`
+  (+dx is world x), `mvBillboard`, `mvScreen`, `mvAt`. Run with `MV_PLAN=episodes/NNN.plan.json MV_PLATES=<plates dir>
+  python3 make.py episodes/NNN.js ...` (the plates directory is big, it is not committed).
+- Camera mapping: three.js YXZ, forward = (-sin yaw, -cos yaw), pitch > 0 looks up, fov is vertical. Engine: X = x, Z = -z,
+  yaw = -yaw. The plates are 3 to 20 s of work, so for a quick check render them with `MV_SCALE=0.3`.
+- Pitfall: `at('TEAM GIO')` finds the first match in the text, so use a unique phrase (`at('type TEAM GIO')`).
+- Engine extras made for it: hat `pirate`, numeric word index in `colors` and `from` (for a repeated word).
