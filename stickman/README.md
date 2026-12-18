@@ -162,3 +162,13 @@ textures inside). Episode 006 is the first one made in it. The stickmen stay 2D 
   yaw = -yaw. The plates are 3 to 20 s of work, so for a quick check render them with `MV_SCALE=0.3`.
 - Pitfall: `at('TEAM GIO')` finds the first match in the text, so use a unique phrase (`at('type TEAM GIO')`).
 - Engine extras made for it: hat `pirate`, numeric word index in `colors` and `from` (for a repeated word).
+
+## Voice and the ask (owner, 18 December 2026)
+
+- The narrator is **Liam** (`TX3LPaxmHKxFdv7VOQHJ`), the fast, energetic voice of the first videos: put `[excited]` in front of
+  every narrator turn, keep the lines short, no pauses. Because Dave used to be Liam, Dave now gets George
+  (`JBFqnCBsd6RMkjVDRZzb`); Gio stays `IKne3meq5aSn9XLyUdCD`, guests Laura `FGY2WhTYpPnrIDTdsKH5` and Callum
+  `N2lVS1w4EtoT3dr4eOWO`. Episode 006 first had the old narrator and was made again. Never change the narrator without the owner.
+- **Every video asks viewers to subscribe, comment and share**, not only the Sub War ones: a short ask at the end, in the voice of
+  the video, with the three steps on screen (1 subscribe, 2 comment a concrete word or answer, 3 send it to one friend) and the
+  same ask in the description. Promise nothing for sharing. Do not spoil the punchline: the ask comes after it.
