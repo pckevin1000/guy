@@ -188,6 +188,11 @@ function hat(x, st) {
     path(x, [[-0.45, hy + 0.3], [0.45, hy + 0.3], [0.4, hy + 0.21], [-0.4, hy + 0.21]], '#141c38', INK, 0.028);
     star(x, 0, hy + 0.42, 0.085, '#ffd34d', INK, 0.016);
   }
+  if (st.hat === 'pirate') {
+    path(x, [[-0.62, hy + 0.27], [-0.3, hy + 0.66], [0, hy + 0.5], [0.3, hy + 0.66], [0.62, hy + 0.27], [0, hy + 0.2]], st.hatCol, INK, 0.036);
+    path(x, [[-0.62, hy + 0.27], [0, hy + 0.2], [0.62, hy + 0.27], [0.5, hy + 0.34], [-0.5, hy + 0.34]], '#2a2230', INK, 0.026);
+    ell(x, 0, hy + 0.42, 0.075, 0.07, '#f4efe2', INK, 0.016); line(x, [[-0.09, hy + 0.3], [0.09, hy + 0.37]], '#f4efe2', 0.02); line(x, [[0.09, hy + 0.3], [-0.09, hy + 0.37]], '#f4efe2', 0.02);
+  }
   if (st.hat === 'helmet') {
     x.beginPath(); x.arc(0, hy + 0.04, 0.47, 0.08, Math.PI - 0.08); x.quadraticCurveTo(0, hy + 0.34, 0.468, hy + 0.077);
     x.fillStyle = st.hatCol; x.fill(); x.strokeStyle = INK; x.lineWidth = 0.038; x.stroke();
@@ -885,7 +890,7 @@ function episode(ep) {
   WORDS = buildWords(ep.text);
   SHOTS = ep.shots;
   DUR = lastEnd() + (ep.tail || 1.2);
-  (ep.colors || []).forEach(([phrase, col]) => { const i0 = idx(phrase), n = phrase.split(' ').filter(Boolean).length; for (let i = i0; i < i0 + n; i++) WORDS[i].col = col; });
+  (ep.colors || []).forEach(([phrase, col]) => { const i0 = idx(phrase), n = typeof phrase === 'number' ? 1 : phrase.split(' ').filter(Boolean).length; for (let i = i0; i < i0 + n; i++) WORDS[i].col = col; });
   CHUNKS = buildChunks(ep.maxWords, ep.maxChars);
   window.META = {
     dur: DUR,

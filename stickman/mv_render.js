@@ -22,8 +22,20 @@ const { camAt } = require('./mvlib.js');
   fs.mkdirSync(outDir, { recursive: true });
   const marksFile = path.join(outDir, 'marks.json');
   const marks = fs.existsSync(marksFile) ? JSON.parse(fs.readFileSync(marksFile, 'utf8')) : {};
-  for (const shot of plan.shots) {
+  // scenes: { name: {place, light, weather, traffic, freeze, rim, anchor:{p,yaw}, marks:{ name: [x,z] | {d,s} }} }; {d,s} = metres ahead
+  // of / to the right of the anchor camera. A shot with scene:'name' inherits everything and may override it.
+  const resolveMarks = (m, anchor) => Object.fromEntries(Object.entries(m || {}).map(([k, v]) => {
+    if (Array.isArray(v)) return [k, v];
+    const F = [-Math.sin(anchor.yaw), -Math.cos(anchor.yaw)], R = [Math.cos(anchor.yaw), -Math.sin(anchor.yaw)];
+    return [k, [anchor.p[0] + F[0] * v.d + R[0] * v.s, anchor.p[2] + F[1] * v.d + R[1] * v.s]];
+  }));
+  for (const base of plan.shots) {
+    const sc = (plan.scenes || {})[base.scene] || {};
+    const shot = Object.assign({}, sc, base); shot.marks = resolveMarks(Object.assign({}, sc.marks, base.marks), shot.anchor || sc.anchor || { p: shot.cam[0].p, yaw: shot.cam[0].yaw });
     if (only.length && !only.includes(shot.name)) continue;
+    const sz = shot.scale || scale;
+    await page.setViewportSize({ width: Math.round(1080 * sz), height: Math.round(1920 * sz) });
+    await page.evaluate(() => { window.dispatchEvent(new Event('resize')); window.VCS.portrait(true); });
     const t0 = Date.now();
     await page.evaluate(s => {
       const V = window.VCS;
