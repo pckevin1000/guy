@@ -99,7 +99,7 @@ episode({
     // ----- 6. the ask -----
     { from: 'One person', name: 'you', blur: 7, draw(t, lt, k) { const m = mv('you', k); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { dim(x, 0.25); gio(x, m, 'gio', { pose: 'point', mood: 'happy', look: [0, 0], noShadow: true }); if (t > at('You')) txt(x, 'YOU.', 540, 560, 150, '#ffe04d', pop(t, at('You')), 0.04); } }; } },
     { from: 'One subscribe', name: 'step1', blur: 7, draw(t, lt, k) { const m = mv('steps', 0); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { gio(x, m, 'gio', { pose: 'point', mood: 'happy', noShadow: true }); step(x, 1, 'SUBSCRIBE', '', pop(t, at('One subscribe'))); subscribe(x, clamp((t - at('One subscribe') - 0.15) / 1.0, 0.01, 1), 540, 750); } }; } },
-    { from: 'Two type', name: 'step2', blur: 7, draw(t, lt, k) { const m = mv('steps', 0); const full = 'TEAM GIO', n = Math.floor(clamp((t - at('TEAM GIO') + 0.05) / 0.6) * full.length); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { gio(x, m, 'gio', { pose: 'thumb', mood: 'laugh', noShadow: true }); step(x, 2, 'COMMENT', 'TEAM GIO', pop(t, at('Two type'))); commentBox(x, full.slice(0, n), pop(t, at('type')), t); } }; } },
+    { from: 'Two type', name: 'step2', blur: 7, draw(t, lt, k) { const m = mv('steps', 0); const full = 'TEAM GIO', n = Math.floor(clamp((t - at('type TEAM GIO') - 0.3) / 0.7) * full.length); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { gio(x, m, 'gio', { pose: 'thumb', mood: 'laugh', noShadow: true }); step(x, 2, 'COMMENT', 'TEAM GIO', pop(t, at('Two type'))); commentBox(x, full.slice(0, n), pop(t, at('type')), t); } }; } },
     { from: 'Three send', name: 'step3', blur: 7, draw(t, lt, k) { const m = mv('steps', 0); const u = clamp((t - at('send') - 0.3) / 0.9); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { gio(x, m, 'gio', { pose: 'wave', mood: u > 0.9 ? 'shock' : 'happy', noShadow: true }); step(x, 3, 'SEND IT TO', '1 FRIEND', pop(t, at('Three send'))); plane(x, lerp(330, 830, ease(u)), lerp(1000, 940, u) - Math.sin(u * 3.1416) * 260, 0.75, -0.25 + u * 0.6); } }; } },
     { from: 'Next battle', name: 'date', blur: 6, draw(t, lt, k) { const m = mv('steps', 0); return { c: m.c, bg: x => mvPlate(x, m), fg: x => { dim(x, 0.3); gio(x, m, 'gio', { pose: 'present', mood: 'worried', noShadow: true }); card(x, 'NEXT BATTLE: DEC 23', 540, 420, 70, '#ff2f55', '#fff', pop(t, at('December') - 0.1), -0.03); card(x, 'FIRST 20 PER TEAM', 540, 570, 64, '#ffd21f', INK, pop(t, at('Next battle') + 0.3), 0.03); } }; } },
     // ----- 7. back to the pier (the loop) -----
@@ -108,6 +108,6 @@ episode({
   sfx: () => [
     ['pop', 0.3], ['whoosh', at('Stop one')], ['pop', at('What army')], ['whoosh', at('Stop two')], ['bonk', at('Do ye')], ['whoosh', at('Stop three')], ['crash', at(50)],
     ['ooh', at('Nothing')], ['whoosh', at('Need a')], ['pop', at('I have 3') + 0.1], ['pop', at('I have 3') + 0.4], ['pop', at('I have 3') + 0.7], ['bonk', at('Never')], ['click', at('One subscribe') + 0.7],
-    ['ding', at('TEAM GIO') + 0.5], ['whoosh', at('send') + 0.3], ['ooh', at('Please')],
+    ['ding', at('type TEAM GIO') + 1.0], ['whoosh', at('send') + 0.3], ['ooh', at('Please')],
   ],
 });
