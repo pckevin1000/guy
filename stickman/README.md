@@ -251,3 +251,7 @@ Apply from episode 008 on, and say in the LOG line which of these were used:
 8. **Explain with something familiar** as the last image (an everyday comparison).
 
 Full list and seeds: the doc "Stickman-onderwerpen (bank)", section "Wat ik leerde van jouw 5 voorbeelden". Every seed still needs VIRAL BECAUSE (2 or more verified reasons) and a source before anything is paid.
+
+## Game topics (Roblox, Minecraft and similar), owner wish of 19 December 2026
+
+The game is the subject, named in plain text only. We show the players (Dave and Gio in a gaming room), never the game. No game footage, screenshots, textures, logos, characters or look-alikes (no Steve, creeper, noob, avatars, mobs), no in-game music or sounds, no other creators' clips, no real streamers or kids. Only documented facts with a source checked on the day; everything else is a joke about player behaviour. Write for teens and adults who play, not for small children, so YouTube keeps "made for kids: false" and comments stay on. Seeds: the doc "Stickman-onderwerpen (bank)", section "Games".
