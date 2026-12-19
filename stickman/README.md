@@ -255,3 +255,12 @@ Full list and seeds: the doc "Stickman-onderwerpen (bank)", section "Wat ik leer
 ## Game topics (Roblox, Minecraft and similar), owner wish of 19 December 2026
 
 The game is the subject, named in plain text only. We show the players (Dave and Gio in a gaming room), never the game. No game footage, screenshots, textures, logos, characters or look-alikes (no Steve, creeper, noob, avatars, mobs), no in-game music or sounds, no other creators' clips, no real streamers or kids. Only documented facts with a source checked on the day; everything else is a joke about player behaviour. Write for teens and adults who play, not for small children, so YouTube keeps "made for kids: false" and comments stay on. Seeds: the doc "Stickman-onderwerpen (bank)", section "Games".
+
+## Riddle in two parts (owner wish of 19 December 2026)
+
+About 1 in 4 videos may be a riddle told without its ending: "Guess in the comments, subscribe and turn on notifications to find out", and part 2 with the answer 3 days later (18:00 Amsterdam, 20 to 30 s, source in the description).
+
+- The answer exists and is checked with a source BEFORE part 1 is made. No answer, no part 1.
+- Never more than one open riddle at a time. Part 1 must be a complete good video on its own (riddle in the first 3 s, 2 or 3 clues, one ask, guesses in the comments as the comment trigger).
+- On the day part 1 goes live, write a leerlog line `DEEL 2 VERSCHULDIGD | id and title | due date | answer | source`. Each run searches the leerlog for such lines without a `DEEL 2 KLAAR` line and makes part 2 on the due date before anything else, because it is a promise to viewers. If it cannot be made within 5 days, tell the owner at once.
+- When part 2 is live: link it in the description of part 1 and answer guesses in Module C.
