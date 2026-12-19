@@ -99,6 +99,34 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
   VIRAL BECAUSE (2 reasons) and verified facts stay required.
 - The full list of everything the owner wants is in the doc "Stickman-onderwerpen (bank)", section "Alles wat je wilt".
 
+## Hold them and attract more viewers: the gate (owner, 19 December 2026)
+
+The owner: "you miss a lot of things to hold people" and "attract more viewers". Audit of episode 007: 5 of 13 shots lasted 3.6 to 5.1 s with
+only captions changing, the camera mostly stood still, nothing was promised up front that paid off at the end ("3 secrets" was never
+announced), and the last 6 s were pure asks. From episode 008 on this is a gate: after `timings.py` run
+`python3 shotcheck.py episodes/NNN_name.js` (set MV_PLAN and MV_PLATES like for `--sheet`); a FAIL is fixed before the full render (free).
+
+**Hold:**
+1. A promise in the first 3 s that only pays off in the last seconds ("number three is the crazy one") and a visible marker that ticks (1/3, 2/3, 3/3).
+2. Average shot 2 s or less, no shot of 3.5 s or more; every shot over 2.5 s has its own motion (push-in, whip, shake on the punchline, a prop
+   that appears) and a real sound.
+3. The camera moves in every shot; punch-in on every punchline; at least 6 different angles in 30 s (wide, close-up, insert, high, low, over the shoulder).
+4. Each beat bigger than the last (scale gag), one twist in the middle, a pattern interrupt about every 5 s (sudden zoom-out, style break,
+   freeze-frame with a sound, 0.3 s black).
+5. Two open loops mid-video ("but wait...", "and then it got worse") that pay off 5 to 8 s later.
+6. Dialogue instead of a list: Dave and Gio talk to each other, the narrator only glues the scenes. No list voice.
+7. Comment triggers inside the jokes and spread through the video; the last 3 s are the punchline that loops, not 6 s of asks.
+8. Captions with the current word in colour (1 to 2 words), a sound on every cut and every gag, no silent gap over 0.5 s.
+
+**Attract more viewers:**
+1. A topic that is viral or searched right now (VIRAL BECAUSE with 2 verified reasons).
+2. Packaging: the riddle thumbnail (first 3 s) and a title of at most 60 characters that opens a curiosity gap, the thing people search for first.
+3. YouTube Shorts shows a video to more people when more viewers stay instead of swiping away, so every hold point above is also a reach point.
+4. A tease of the next episode and numbered recurring series (a reason to come back and watch more).
+5. One video a day at 18:00 on all platforms, not several close together; fast replies to all comments (module C).
+6. Measure: put the tricks used in the LOG line; after 48 h compare viewed percentage and subscribers per 1,000 views; keep what works.
+7. New places to find viewers (Facebook Reels, Instagram Stories, YouTube community posts) only with the owner's yes.
+
 ## Story shorts (owner, 14 December 2026)
 
 "Videos like these, in my style, just as beautiful, with such things, worlds and voices." Now and then (1-2 a week) a story
