@@ -68,7 +68,7 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
 1. **Story** (68-85 words, about 26 s spoken). Order: absurd-sounding hook, the dumb idea, the friend mocks it,
    "But you see, in GTA 6..." with 2-3 facts you verified on the web today (if reputable sources disagree on a control, leave it out), a twist that pays off the hook, then one
    short like-and-subscribe line that belongs to the joke, with the one ask from the section above. A new visible action for every phrase.
-2. **Voice:** `vidiq_voiceover_generate`, voiceId `TX3LPaxmHKxFdv7VOQHJ` (Liam), `script` starting with `[excited]`,
+2. **Voice:** `vidiq_voiceover_generate`, narrator voiceId `JBFqnCBsd6RMkjVDRZzb` (George; owner swap 19 Dec 2026, see the voices section), `script` starting with `[excited]`,
    the same words as the episode text (say "GTA six", write "GTA 6" in the episode).
 3. **Timings:** `vidiq_edit_media` `op: transcribe_media` on the voiceover (1 credit), poll, put all `words` strings in a
    text file, then `python3 timings.py episodes/NNN_name.js words.txt`.
@@ -165,10 +165,11 @@ textures inside). Episode 006 is the first one made in it. The stickmen stay 2D 
 
 ## Voice and the ask (owner, 18 December 2026)
 
-- The narrator is **Liam** (`TX3LPaxmHKxFdv7VOQHJ`), the fast, energetic voice of the first videos: put `[excited]` in front of
-  every narrator turn, keep the lines short, no pauses. Because Dave used to be Liam, Dave now gets George
-  (`JBFqnCBsd6RMkjVDRZzb`); Gio stays `IKne3meq5aSn9XLyUdCD`, guests Laura `FGY2WhTYpPnrIDTdsKH5` and Callum
-  `N2lVS1w4EtoT3dr4eOWO`. Episode 006 first had the old narrator and was made again. Never change the narrator without the owner.
+- **Voices, swapped by the owner on 19 Dec 2026 ("de verteller en Dave moeten andersom, voortaan"; this replaces the 18 Dec choice):** the narrator is now
+  **George** (`JBFqnCBsd6RMkjVDRZzb`) and Dave is now **Liam** (`TX3LPaxmHKxFdv7VOQHJ`), the fast, energetic voice. Keep `[excited]` in front of
+  every narrator turn, short lines, no pauses. Gio stays `IKne3meq5aSn9XLyUdCD`, guests Laura `FGY2WhTYpPnrIDTdsKH5` and Callum
+  `N2lVS1w4EtoT3dr4eOWO`. Applies to every episode from 008 on; episode 007 (made before the swap, narrator Liam, Dave George) stays as it is.
+  Never change a voice again without the owner.
 - **Every video asks viewers to subscribe, comment and share**, not only the Sub War ones: a short ask at the end, in the voice of
   the video, with the three steps on screen (1 subscribe, 2 comment a concrete word or answer, 3 send it to one friend) and the
   same ask in the description. Promise nothing for sharing. Do not spoil the punchline: the ask comes after it.
