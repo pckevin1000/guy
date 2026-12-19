@@ -16,7 +16,7 @@ for stamp, w in zip(tok[::2], tok[1::2]):
 for i, h in enumerate(heard):
     if h[1] is None:
         h[1] = heard[i + 1][0] if i + 1 < len(heard) else h[0] + 0.4
-alias = {'six': '6', 'five': '5', 'two': '2', 'one': '1', 'three': '3'}
+alias = {'six': '6', 'five': '5', 'two': '2', 'one': '1', 'three': '3', 'thirtyseven': '37', 'thirtyeight': '38', 'thirtynine': '39', 'forty': '40'}
 def n(w):
     w = re.sub(r'[^a-z0-9]', '', w.lower()); return alias.get(w, w)
 sm = difflib.SequenceMatcher(a=[n(w) for w in words], b=[n(h[2]) for h in heard], autojunk=False)
