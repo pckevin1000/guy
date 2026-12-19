@@ -127,6 +127,18 @@ announced), and the last 6 s were pure asks. From episode 008 on this is a gate:
 6. Measure: put the tricks used in the LOG line; after 48 h compare viewed percentage and subscribers per 1,000 views; keep what works.
 7. New places to find viewers (Facebook Reels, Instagram Stories, YouTube community posts) only with the owner's yes.
 
+## Show things people already know (owner, 19 December 2026: "dingen laten zien die mensen al kennen en naar willen kijken")
+
+The subject, or the first object in frame 0, must be something a stranger recognises in 1 second without explanation and already wants to watch:
+a famous place, event or person (documented facts only), a thing everybody does (Monday alarm, airport security, supermarket checkout, group chat,
+phone at 1 percent), a famous myth, a record, a trend or a well-known game or film named in plain text. Then Dave and Gio give it the twist.
+Add a third test to VIRAL BECAUSE: "known: a stranger knows what this is in 1 second". Formats that fit and give comment triggers: tier lists and
+ratings (1 to 10), "types of people at ...", myth or fact, "things everybody does".
+Limits stay: only our own stickman figures with a name label for real people (never their face or voice, no real footage), no game footage, art,
+characters or logos of others, no look-alike of someone's characters, no fake quotes, no gossip, private life, health or crime, no politics sides.
+Famous places are drawn by us in Maravista or the engine, with the name as a label. Find what people already watch with the free radar
+(WebSearch for what is trending today); no paid vidIQ research.
+
 ## Story shorts (owner, 14 December 2026)
 
 "Videos like these, in my style, just as beautiful, with such things, worlds and voices." Now and then (1-2 a week) a story
