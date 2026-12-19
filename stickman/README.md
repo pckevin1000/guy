@@ -234,3 +234,20 @@ Banner (2048x1152) and profile picture (800x800) are made in Maravista (the pier
 (about 30 s each; the spec holds the camera, the actors, the flags and the text, so a new text or place is a one-line change). The text
 sits inside the YouTube safe area (1235x338 in the middle). The banner says SUB WAR and SUBSCRIBE & PICK A TEAM; after the battle, change
 the text in `brand_art.js` (overlay 'banner') and render again. The owner uploads the files himself in YouTube Studio (Customization, Branding).
+
+## Lessons from five example videos (owner, 19 December 2026)
+
+The owner sent five screen recordings of other creators' stickman story videos (45 to 60 seconds each). Only the patterns are kept here. Never copy their stories, characters, words, jokes, topics or imagery. Their five topics (the emperor's earthquake jar, the bridge with 1,000 holes, the spite house, skis under a plane, the job nobody wants in Japan) are off limits.
+
+Apply from episode 008 on, and say in the LOG line which of these were used:
+
+1. **Title**: 5 to 9 words, plain capitals, a strange object or a number plus a verb that does not fit. Always our own subject with Dave or Gio.
+2. **Topic**: real, documented history or technology that sounds absurd, or a thing everybody knows with a reason almost nobody knows. Subjects where viewers have their own story pull the most comments.
+3. **Shape (about 50 s)**: hook object or odd image in 0 to 3 s, then an absurd claim, then mockery or a setback that escalates, then a "you see" explanation with a cutaway or top-down view, then proof (calm after the chaos), then a "today" line with a real fact, then a loop into the first second.
+4. **Tempo**: a new shot every 1.5 to 2.5 s, never the same shot for 3 s or more. `shotcheck.py` target: average at most 2.0 s, zero fails. Alternate extreme close-up, wide, top-down, a single prop, an insert. Scale contrasts as jokes. Light and colour change per scene. Big readable faces.
+5. **Captions**: 1 or 2 words per beat, thick white with a black outline, lower middle above the name and buttons, capitals for a fast narrator, each word exactly when it is spoken. Engine to-do: shorter caption chunks.
+6. **First comment** from the channel with a real fact plus a question under every video. Only keep it if the tool allows it (YouTube replies only, Instagram test with `instagram_create_comment` on our own post). Never under other people's videos.
+7. **Series**: numbered parts, next video named in the description, recurring protagonists with a signature item.
+8. **Explain with something familiar** as the last image (an everyday comparison).
+
+Full list and seeds: the doc "Stickman-onderwerpen (bank)", section "Wat ik leerde van jouw 5 voorbeelden". Every seed still needs VIRAL BECAUSE (2 or more verified reasons) and a source before anything is paid.
