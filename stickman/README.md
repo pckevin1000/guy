@@ -86,6 +86,19 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
    printed by make.py, `soundEffects` = the list in `out/NNN_name.sfx.json`, passed as it is. If compose cannot read the raw URL, import it
    with `vidiq_video_upload` (free) and use the returned videoUrl.
 
+## Owner wishes of 19 December 2026 (apply from episode 008)
+
+- **Several comment triggers per video:** 2 to 3 DIFFERENT reasons to comment, spread through the video and different from the last video
+  (pick a side, type your own number, guess the riddle with the answer in the next video, "which is worse, A or B?", rate it 1 to 10,
+  finish the sentence, type a word and Dave does it). Keep the three asks at the end (subscribe, comment, send to a friend). No prizes,
+  no politics, no bait about real people. Put "triggers: ..." in the LOG line.
+- **Thumbnail = riddle:** frame 0 to 3 s shows a strange object or situation, a big title that reads as a question or an odd claim and a face
+  with a clear emotion; the answer comes later. LOG line: "thumb ja/nee, raadsel ja/nee, loop ja/nee".
+- **About one minute per video (55 to 65 s), more professional, random subjects allowed** (true stories, strange facts, world things, Dave and
+  Gio stories). About 25 to 30 credits (voice 9 to 10, transcribe 1, compose 15). A 35 s Short only when credits are low.
+  VIRAL BECAUSE (2 reasons) and verified facts stay required.
+- The full list of everything the owner wants is in the doc "Stickman-onderwerpen (bank)", section "Alles wat je wilt".
+
 ## Story shorts (owner, 14 December 2026)
 
 "Videos like these, in my style, just as beautiful, with such things, worlds and voices." Now and then (1-2 a week) a story
