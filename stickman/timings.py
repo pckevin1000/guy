@@ -6,7 +6,7 @@ Writes episodes/001_car_door.timings.json: one [start, end] per word of the epis
 import ast, difflib, json, os, re, sys
 ep, wf = sys.argv[1], sys.argv[2]
 src = open(ep).read()
-m = re.search(r"text:\s*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\")", src)
+m = re.search(r"text:\s*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\")", src) or re.search(r"const TEXT\s*=\s*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\")", src)
 words = ast.literal_eval(m.group(1)).split()
 tok = open(wf).read().split()
 heard = []
@@ -16,7 +16,7 @@ for stamp, w in zip(tok[::2], tok[1::2]):
 for i, h in enumerate(heard):
     if h[1] is None:
         h[1] = heard[i + 1][0] if i + 1 < len(heard) else h[0] + 0.4
-alias = {'six': '6', 'five': '5', 'two': '2', 'one': '1', 'three': '3', 'thirtyseven': '37', 'thirtyeight': '38', 'thirtynine': '39', 'forty': '40'}
+alias = {'six': '6', 'five': '5', 'two': '2', 'one': '1', 'three': '3', 'thirtyseven': '37', 'thirtyeight': '38', 'thirtynine': '39', 'forty': '40', 'ten': '10', 'twenty': '20', 'ninety': '90', 'first': '1st', 'shorts': 'shorts'}
 def n(w):
     w = re.sub(r'[^a-z0-9]', '', w.lower()); return alias.get(w, w)
 sm = difflib.SequenceMatcher(a=[n(w) for w in words], b=[n(h[2]) for h in heard], autojunk=False)
