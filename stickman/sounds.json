@@ -80,6 +80,22 @@
   "ooh": {
    "id": "reaction-crowd-ooh-01",
    "volume": 0.5
+  },
+  "piano": {
+   "id": "boom-long-plate-resonance-crash-1179",
+   "volume": 0.75
+  },
+  "splash": {
+   "id": "foley-pond-water-quick-splash-2080",
+   "volume": 0.7
+  },
+  "boing": {
+   "id": "fun-comic-spring-recoil-0153",
+   "volume": 0.6
+  },
+  "creak": {
+   "id": "foley-climbing-rope-strain-0644",
+   "volume": 0.55
   }
  }
 }

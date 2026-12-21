@@ -860,11 +860,11 @@ function buildChunks(maxWords = 3, maxChars = 13) {
   flush();
   return out;
 }
-function captions(x, t) {
+function captions(x, t, y = 1310) { // a shot may move the words (capY) off a face
   let ch = null; for (let i = 0; i < CHUNKS.length; i++) { const n = CHUNKS[i + 1]; if (t >= CHUNKS[i].s - 0.06 && t < (n ? n.s - 0.06 : CHUNKS[i].e + 0.25)) ch = CHUNKS[i]; }
   if (!ch) return;
   const k = back((t - ch.s + 0.05) / 0.14);
-  x.save(); x.translate(520, 1310); x.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
+  x.save(); x.translate(520, y); x.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
   x.font = '700 92px P'; x.textAlign = 'center'; x.lineJoin = 'round';
   x.lineWidth = 22; x.strokeStyle = '#000'; x.strokeText(ch.text, 0, 0); x.fillStyle = ch.col || '#fff'; x.fillText(ch.text, 0, 0);
   x.restore();
@@ -912,7 +912,7 @@ function episode(ep) {
     if (LIGHT && window.postFx) window.postFx(main, LIGHT);
     const v = main.createRadialGradient(540, 920, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(20,0,30,0)'); v.addColorStop(1, 'rgba(20,0,30,.45)');
     main.fillStyle = v; main.fillRect(0, 0, W, H);
-    if (s.captions !== false) captions(main, t);
+    if (s.captions !== false) captions(main, t, s.capY);
     if (ep.title) headline(main, t, ep.title, ep.titleEnd);
     if (lt < 0.07 && i) { main.fillStyle = `rgba(255,255,255,${0.2 * (1 - lt / 0.07)})`; main.fillRect(0, 0, W, H); }
   };

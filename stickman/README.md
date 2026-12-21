@@ -179,7 +179,8 @@ titles or shots. The model to copy is `episodes/s01_balloons.js`. All of these b
 - **Sound (owner, 13 December 2026: no cheap computer-made sounds).** Only real sounds: the free vidIQ library and a few
   generated once and reused, mapped in `sounds.json`. Never use `audio.py` (its synth music and effects were rejected) and
   no synth music bed. `sfx` in the episode is `[name, second]`; use few, well-placed sounds (compose takes at most 24).
-  Names with a sound: whoosh, slide, pop, click, ding, bonk, crash, thud, splat, mud, engine, rev (car). For another sound,
+  Names with a sound: whoosh, slide, pop, click, ding, bonk, crash, thud, splat, mud, engine, rev (car), piano (a
+  piano landing), splash (water), boing, creak (rope). For another sound,
   search `vidiq_sound_effect_search` first; only if it is not there, make it once with `vidiq_sound_effect_generate`
   (2 credits per 3 s) and add its id to `sounds.json`.
 
@@ -188,6 +189,10 @@ titles or shots. The model to copy is `episodes/s01_balloons.js`. All of these b
   Owner, 13 December 2026: use 3D worlds in some shots, same style. Example: `demo/city3d_demo.js`.
 
 New sets, props or characters may be added to the engine when a story needs them.
+
+- A shot may set `capY` (default 1310) to move the captions off a face, for example `capY: 1610` when a character sits
+  low. Episode 009 (`009_piano_war.js`) shows moving props that hang, fall and follow (`rig`), and a water line that
+  hides what is inside a basin (`inPool`).
 
 ## Maravista, the owner's own 3D set (owner, 18 December 2026)
 
