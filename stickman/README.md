@@ -282,6 +282,12 @@ What is on the screen:
    60.2K saves; the 22 s clip 258K likes, 3.0K comments, 61.8K sends, 105K saves; the 47 s clip 4.9K likes, 831 comments. The high comment count comes with a free reward,
    and we promise nothing for comments or shares, so only copy the idea of ONE clear keyword.
 
+A fourth recording (23.7 s, same account) names more types: a STRESS hook (a heavy blade hanging on a thread above a hand), a WEIRD INVENTION hook (a presenter walking along a living
+green wall, text on screen), a CHALLENGE hook ("I bet I could ..." with a person in a water tank) and ends on the word DATABASE: the account sells a list of 500 hooks for a comment keyword,
+a follow and the link in its bio. The machine does not comment under other people's posts, follow or message, so the owner must get that list himself and send it. Our own list is the
+"Hook-bank (21 december)" section in the doc "Stickman-onderwerpen (bank)" (H1 to H14, one named hook per Short, rotate, log the hook number, compare viewed % after 48 h) and the
+leerlog line `REGEL EIGENAAR HOOKS`.
+
 Apply to our Shorts (say in the LOG line which hook was used):
 - Frame 0 is already action: no title card, no standing around. Seconds 0 to 3 show a question the viewer wants answered, and the answer comes at the end (loop).
 - Stress hook for Dave and Gio: something is about to go wrong for them in the first 2 s (a thing flying or driving towards them, a cup at the table edge, a huge boot above them),
