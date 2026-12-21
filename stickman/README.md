@@ -264,3 +264,29 @@ About 1 in 4 videos may be a riddle told without its ending: "Guess in the comme
 - Never more than one open riddle at a time. Part 1 must be a complete good video on its own (riddle in the first 3 s, 2 or 3 clues, one ask, guesses in the comments as the comment trigger).
 - On the day part 1 goes live, write a leerlog line `DEEL 2 VERSCHULDIGD | id and title | due date | answer | source`. Each run searches the leerlog for such lines without a `DEEL 2 KLAAR` line and makes part 2 on the due date before anything else, because it is a promise to viewers. If it cannot be made within 5 days, tell the owner at once.
 - When part 2 is live: link it in the description of part 1 and answer guesses in Module C.
+
+## Hook lessons from three example Reels (owner, 21 December 2026: "good hooks, remember it")
+
+The owner sent three screen recordings (21.7 s, 23.9 s and 46.8 s) from an Instagram account that teaches hooks with real footage as examples.
+Only the patterns are kept. Never use their clips, words, jokes, people or topics. I saw pictures only, no sound, so the spoken words are unknown.
+The same day the owner said 008 was boring and nothing happened in it (leerlog `REGEL EIGENAAR LEUK` and `LEUK 2`): hooks and action come first.
+
+What is on the screen:
+1. **Show first, name second.** Each example plays for 3 to 4 s, then a label "THIS is a(n) ___ HOOK" appears in huge letters (white bold sans, the hook word in yellow condensed serif).
+2. **Types seen:** a STRESS hook (first-person view of a motorbike starting to skid on a wet road, seconds 1 to 3), an ANTICIPATION hook (a huge pole and men running in, a hand
+   pushing a cup towards a table edge: you wait for the fall), a CURIOSITY TEXT hook (a line printed on a shirt, repeated in a quoted caption), a SPLIT SCREEN
+   (top: a car about to hit the filmer's car, bottom: the driver's face; or top: a scared face, bottom: a dull product; thin yellow lines between the halves, a
+   one-word highlighter label) and a BIG NUMBER ("THIS VIDEO PULLED 11.4 MILLION VIEWS", the number grows in yellow).
+3. **Pace:** moving picture from second 0, one or two big words per beat (THE / follow / THIS), a new picture every 1 to 3 s, no intro, no logo.
+4. **Comment trigger:** the caption says to comment one keyword to get a free list. Numbers read from the screens ("d." = thousand): the 24 s clip 59.3K likes, 24.5K comments, 32.3K sends,
+   60.2K saves; the 22 s clip 258K likes, 3.0K comments, 61.8K sends, 105K saves; the 47 s clip 4.9K likes, 831 comments. The high comment count comes with a free reward,
+   and we promise nothing for comments or shares, so only copy the idea of ONE clear keyword.
+
+Apply to our Shorts (say in the LOG line which hook was used):
+- Frame 0 is already action: no title card, no standing around. Seconds 0 to 3 show a question the viewer wants answered, and the answer comes at the end (loop).
+- Stress hook for Dave and Gio: something is about to go wrong for them in the first 2 s (a thing flying or driving towards them, a cup at the table edge, a huge boot above them),
+  shown from close by, the face freezes, the result waits. Anticipation hook: one huge absurd object or an obvious "what happens next" set-up, the fall or the answer lands at the end.
+- Curiosity text: one odd quoted line on a sign or a T-shirt that needs an explanation (no brands, no real people).
+- Split screen (engine to-do, not built yet): top half the thing that comes, bottom half Dave's or Gio's face reacting; own labels, not theirs.
+- Big number in the first 2 s, counting up, only with a number that is checked.
+- Every shot has something that moves or changes (see leerlog `REGEL EIGENAAR LEUK 2`).
