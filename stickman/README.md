@@ -219,6 +219,7 @@ textures inside). Episode 006 is the first one made in it. The stickmen stay 2D 
 - Camera mapping: three.js YXZ, forward = (-sin yaw, -cos yaw), pitch > 0 looks up, fov is vertical. Engine: X = x, Z = -z,
   yaw = -yaw. The plates are 3 to 20 s of work, so for a quick check render them with `MV_SCALE=0.3`.
 - Pitfall: `at('TEAM GIO')` finds the first match in the text, so use a unique phrase (`at('type TEAM GIO')`).
+- Several episode shots on one plan shot (a still): give the shot object `plate: 'planShotName'` (episode 010 `SH(..., {plate: 'farm'})` does it); `render.js` then loads the plates from that folder. Without it the plate folder must have the episode shot's own name, else the background is a plain grey.
 - Engine extras made for it: hat `pirate`, numeric word index in `colors` and `from` (for a repeated word).
 
 ## Voice and the ask (owner, 18 December 2026)

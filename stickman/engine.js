@@ -894,7 +894,7 @@ function episode(ep) {
   CHUNKS = buildChunks(ep.maxWords, ep.maxChars);
   window.META = {
     dur: DUR,
-    shots: SHOTS.map((s, i) => ({ name: s.name, start: shotStart(i) })),
+    shots: SHOTS.map((s, i) => ({ name: s.name, plate: s.plate || null, start: shotStart(i) })),
     sfx: ep.sfx(),
     drop: ep.drop ? at(ep.drop) : null,
   };

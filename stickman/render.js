@@ -33,7 +33,7 @@ const { spawn } = require('child_process');
   const loadPlate = async t => {
     if (!MV_PLATES) return;
     const sh = meta.shots; let i = 0; while (i + 1 < sh.length && t >= sh[i + 1].start) i++;
-    const end = sh[i + 1] ? sh[i + 1].start : meta.dur, dir = path.join(MV_PLATES, sh[i].name), inf = path.join(dir, 'info.json');
+    const end = sh[i + 1] ? sh[i + 1].start : meta.dur, dir = path.join(MV_PLATES, sh[i].plate || sh[i].name), inf = path.join(dir, 'info.json');
     if (!fs.existsSync(inf)) { await page.evaluate(() => { window.PLATE_A = null; window.PLATE_B = null; }); return; }
     const info = JSON.parse(fs.readFileSync(inf, 'utf8'));
     const pos = info.still ? 0 : Math.max(0, Math.min(1, (t - sh[i].start) / (end - sh[i].start))) * (info.n - 1);
