@@ -220,6 +220,17 @@ textures inside). Episode 006 is the first one made in it. The stickmen stay 2D 
   yaw = -yaw. The plates are 3 to 20 s of work, so for a quick check render them with `MV_SCALE=0.3`.
 - Pitfall: `at('TEAM GIO')` finds the first match in the text, so use a unique phrase (`at('type TEAM GIO')`).
 - Several episode shots on one plan shot (a still): give the shot object `plate: 'planShotName'` (episode 010 `SH(..., {plate: 'farm'})` does it); `render.js` then loads the plates from that folder. Without it the plate folder must have the episode shot's own name, else the background is a plain grey.
+- **Real 3D props (owner, 23 December 2026: "first build the things in the world, no cheap junk")**: `mv_props.js` and
+  `mv_props_interior.js` are injected into the Maravista page by `mv_render.js` (plan key `propJs`, default both files). A plan
+  shot may carry `props: [{type, opts, rel:{d,s,dy,y} | p:[x,y,z], yaw, scale, onGround, anim:[{u, ...}]}]` and
+  `isolate: {bg}` (hides the whole world, the prop brings its own lights; for interiors). Types: `airliner` (70 m jumbo:
+  lathe fuselage with livery and windows, lofted swept wings that flex (`flex`) and snap (`snap`), 4 engines, gear that squashes
+  (`squash`); opts `wood` = Spruce Goose, `float` = floats, `hideOuter`, `text`), `cabin` (rows of seats, bins, windows, EXIT)
+  and `cockpit` (windscreen, screens, throttles, two seats). Anim keys: `dx dy dz yaw scale` (world metres) plus `flex snap
+  roll pitch squash`. Marks may be `[x, z, y]` (y overrides the ground height, for sets in the air; keep them inside the world,
+  the camera is clamped: `PX,PY,PZ = -134, 80, -676` works). `episodes/010c_plan_gen.py` is the example: it writes the plan
+  with cameras given in plane-local metres. A plane is 70 m long and the portrait frame is narrow: use scale 0.6 to 0.8 at 60 to
+  70 m for a whole plane in frame. Downloads are blocked from the workspace, so every asset is built from three.js geometry.
 - Engine extras made for it: hat `pirate`, numeric word index in `colors` and `from` (for a repeated word).
 
 ## Voice and the ask (owner, 18 December 2026)
