@@ -1,0 +1,181 @@
+{
+ "html": "maravista/Maravista_Studio_V3.html",
+ "scenes": {
+  "farm": {
+   "place": "FARM",
+   "light": 0,
+   "weather": 0,
+   "traffic": false,
+   "freeze": true,
+   "rim": "#fff0c8",
+   "anchor": {
+    "p": [
+     -134,
+     3,
+     -676
+    ],
+    "yaw": 0.409
+   },
+   "marks": {
+    "dave": {
+     "d": 11.5,
+     "s": -1.7
+    },
+    "gio": {
+     "d": 11.9,
+     "s": 1.5
+    }
+   }
+  },
+  "road": {
+   "place": "ROAD",
+   "light": 0,
+   "weather": 0,
+   "traffic": false,
+   "freeze": true,
+   "rim": "#fff0c8",
+   "anchor": {
+    "p": [
+     -2,
+     1.95,
+     -576
+    ],
+    "yaw": -0.017
+   },
+   "marks": {
+    "dave": {
+     "d": 9,
+     "s": -0.4
+    },
+    "gio": {
+     "d": 9.6,
+     "s": 1.9
+    }
+   }
+  },
+  "lake": {
+   "place": "LAKE",
+   "light": 0,
+   "weather": 0,
+   "traffic": false,
+   "freeze": true,
+   "rim": "#fff0c8",
+   "anchor": {
+    "p": [
+     -632,
+     2,
+     -832
+    ],
+    "yaw": -3.078
+   },
+   "marks": {
+    "gio": {
+     "d": 5.2,
+     "s": 0.5
+    },
+    "dave": {
+     "d": 6.0,
+     "s": -0.7
+    }
+   }
+  }
+ },
+ "shots": [
+  {
+   "name": "farm",
+   "scene": "farm",
+   "cam": [
+    {
+     "u": 0,
+     "p": [
+      -134,
+      3,
+      -676
+     ],
+     "yaw": 0.409,
+     "pitch": 0.1,
+     "fov": 56
+    }
+   ]
+  },
+  {
+   "name": "road",
+   "scene": "road",
+   "cam": [
+    {
+     "u": 0,
+     "p": [
+      -2,
+      1.6,
+      -576
+     ],
+     "yaw": -0.017,
+     "pitch": 0.03,
+     "fov": 52
+    }
+   ]
+  },
+  {
+   "name": "side",
+   "scene": "road",
+   "marks": {
+    "gio": [
+     -1.5,
+     -577.2
+    ],
+    "dave": [
+     -1.4,
+     -579.0
+    ]
+   },
+   "cam": [
+    {
+     "u": 0,
+     "p": [
+      4.5,
+      1.4,
+      -576
+     ],
+     "yaw": 1.554,
+     "pitch": 0.02,
+     "fov": 55
+    }
+   ]
+  },
+  {
+   "name": "lake",
+   "scene": "lake",
+   "cam": [
+    {
+     "u": 0,
+     "p": [
+      -632,
+      2,
+      -832
+     ],
+     "yaw": -3.078,
+     "pitch": 0.02,
+     "fov": 52
+    }
+   ]
+  },
+  {
+   "name": "lake2",
+   "scene": "lake",
+   "marks": {},
+   "cam": [
+    {
+     "u": 0,
+     "p": [
+      -632,
+      1.4,
+      -832
+     ],
+     "yaw": -2.2,
+     "pitch": 0.02,
+     "fov": 58
+    }
+   ]
+  }
+ ]
+}
