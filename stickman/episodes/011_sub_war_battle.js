@@ -65,9 +65,9 @@ const gioAt = (x, m, wx, wz, o, wy = 0) => actor(x, m.c, wx, wz, Object.assign({
 const daveAt = (x, m, wx, wz, o, wy = 0) => actor(x, m.c, wx, wz, Object.assign({ style: 'dave' }, o), wy);
 
 // purple paint runs down Dave from the cap (k 0..1 = how far down the paint has come)
-function paintDave(x, m, k, t) {
+function paintDave(x, m, k, t, o = {}) {
   if (k <= 0) return;
-  const p = mvAt(m, 'dave'), hy = 1.56;
+  const p = mvAt(m, 'dave'), hy = 1.56, look = o.look || [0, 0], mx = look[0] * 0.05, md = o.mood || 'neutral', op = md === 'shock' ? 1.2 : 1;
   billboard(x, m.c, [p.x, p.y, p.z], g => {
     const cut = lerp(2.2, -0.02, ease(clamp(k)));
     g.save(); g.beginPath(); g.rect(-1.2, cut, 2.4, 3); g.clip();
@@ -79,8 +79,11 @@ function paintDave(x, m, k, t) {
     g.beginPath(); g.moveTo(-0.4, hy + 0.21); g.bezierCurveTo(-0.35, hy + 0.58, 0.35, hy + 0.58, 0.4, hy + 0.21); g.closePath(); g.fillStyle = PAINT; g.fill(); g.lineWidth = 0.03; g.strokeStyle = PAINT_D; g.stroke();
     ell(g, 0.28, hy + 0.12, 0.05, 0.1, 'rgba(255,255,255,.4)', null, 0, 0.5); ell(g, -0.12, 1.0, 0.04, 0.16, 'rgba(255,255,255,.28)');
     // eyes stay visible
-    [-1, 1].forEach(s => { ell(g, s * 0.155, hy + 0.035, 0.093, 0.105, '#fff', INK, 0.024); ell(g, s * 0.155, hy + 0.02, 0.04, 0.05, INK); });
-    line(g, [[-0.08, hy - 0.17], [0, hy - 0.2], [0.08, hy - 0.17]], INK, 0.03);
+    [-1, 1].forEach(s => { ell(g, s * 0.155 + mx, hy + 0.035, 0.093, 0.105 * op, '#fff', INK, 0.024); ell(g, s * 0.155 + mx + look[0] * 0.035, hy + 0.035 + look[1] * 0.03, 0.04, 0.046, INK); });
+    if (md === 'shock') ell(g, mx, hy - 0.22, 0.085, 0.11, '#4a0f1c', INK, 0.03);
+    else if (md === 'happy' || md === 'laugh') ell(g, mx, hy - 0.2, 0.13, 0.09, '#4a0f1c', INK, 0.03);
+    else if (md === 'worried') line(g, [[mx - 0.11, hy - 0.21], [mx - 0.04, hy - 0.17], [mx + 0.03, hy - 0.21], [mx + 0.11, hy - 0.17]], INK, 0.03);
+    else line(g, [[mx - 0.08, hy - 0.17], [mx, hy - 0.2], [mx + 0.08, hy - 0.17]], INK, 0.03);
     g.restore();
     // drips below the paint front
     if (k < 1.0) for (let i = 0; i < 7; i++) { const dx = -0.38 + i * 0.13, len = 0.12 + rnd(i + 3) * 0.2; line(g, [[dx, cut + 0.02], [dx, cut - len]], PAINT, 0.05); ell(g, dx, cut - len, 0.036, 0.05, PAINT); }
@@ -111,7 +114,7 @@ const duo = (x, m, t, od, og, pd = 0) => {
   const d = mvAt(m, 'dave'), g = mvAt(m, 'gio');
   gioAt(x, m, g.x, g.z, Object.assign({ look: [-0.6, 0.3] }, og), g.y);
   daveAt(x, m, d.x, d.z, od, d.y);
-  paintDave(x, m, pd, t);
+  paintDave(x, m, pd, t, od);
   return [d, g];
 };
 const people = (name, from, od, og, extra, o = {}) => SH(name, from, (x, m, t, lt, k) => { const pd = o.paint ? o.paint(t, lt, k) : 0; const dd = duo(x, m, t, od(t, lt), og(t, lt), pd); if (extra) extra(x, m, t, lt, k, dd); }, o);
