@@ -15,6 +15,10 @@ STYLES.fan2 = { shirt: '#f2c230', shade: '#c79a14', hat: 'helmet', hatCol: '#16b
 STYLES.fan3 = { shirt: '#4aa3ff', shade: '#2f7fd8', hat: 'helmet', hatCol: '#16b8b0' };
 STYLES.kid = { shirt: '#ff8fb8', shade: '#d96a95', hat: 'helmet', hatCol: '#ffd34d' };
 const FANS = ['fan1', 'fan2', 'fan3', 'kid', 'fan2'];
+STYLES.gt1 = { shirt: '#7b5cf0', shade: '#5a3fc0', hat: 'helmet', hatCol: '#ffd34d' };   // Team Gio wears purple
+STYLES.gt2 = { shirt: '#9b7cff', shade: '#6f52d8', hat: 'helmet', hatCol: '#ff7a59' };
+STYLES.gt3 = { shirt: '#5a46c8', shade: '#3f2f9a', hat: 'helmet', hatCol: '#4ff0e0' };
+const GT = ['gt1', 'gt2', 'gt3', 'gt2'];
 
 // real YouTube display names (Windsor, read 23 Dec 2026): Team Dave 5, Team Gio 8 (the first 20 per team, there are fewer)
 const DAVE_T = ['@jasonwible645', '@CherrylynSaguid', '@LaraEyekonnnnnic', '@Ev4n1scut3', '@Pixoeditsstuff'];
@@ -22,7 +26,7 @@ const GIO_T = ['@mihaicondurache3288', '@DiegoBrando-e5k4i', '@zenhasny', '@A_Kn
 const SUB_N = 49; // subscriber_count from Windsor, 23 Dec 2026
 const PAINT = '#7b2ff0', PAINT_D = '#4d1796';
 
-const TEXT = 'Team Dave has 5 soldiers. Team Gio has 8. The loser gets the bucket! Smile, Dave! Unfair! I need more soldiers! Stop one. The skatepark. One, two, three, four, five! Wheee! Look out! My army! Stop two. The pirate ship. Arr. I am a pirate. Ye be Dave. Arr? Walk the plank! Stop three. The square. Three. Two. One. Wait, wait, wait! Team Gio wins! Grape Captain! Rate my look. One to ten. Three. One: subscribe. Two: type your team on YouTube. Three: send this to one friend. Next time: a bigger bucket!';
+const TEXT = 'Team Dave has 5 soldiers. Team Gio has 8. The loser gets the bucket! Smile, Dave! Unfair! I need more soldiers! Stop one! One, two, three, four, five! Wheee! Look out! My army! Stop two! Arr. I am a pirate. Ye be Dave. Arr? Walk the plank! Stop three! Three. Two. One. Wait, wait, wait! Haha! Grape Captain! Rate my look. One to ten. Three. Subscribe! Type your team in the YouTube comments! Send this to a friend! Bigger bucket next!';
 
 const WL = TEXT.split(/\s+/).map(w => w.toLowerCase().replace(/[^a-z0-9]/g, ''));
 const WI = (p, n = 1) => { const q = p.toLowerCase().split(' ').map(w => w.replace(/[^a-z0-9]/g, '')).filter(Boolean); for (let i = 0; i + q.length <= WL.length; i++) if (q.every((w, j) => WL[i + j] === w) && --n === 0) return i; throw new Error('no phrase ' + p); };
@@ -67,11 +71,11 @@ function board(x, t, nD, nG, k, py = 700) {
 // the team roster: real names pop in one by one on a card (cols 1 or 2)
 function roll(x, list, head, col, t0, t, px, py, cols = 1, size = 40, dly = 0.2, tc = '#fff') {
   if (t < t0) return;
-  const rows = Math.ceil(list.length / cols), w = cols * 400 + 40, h = 96 + rows * (size + 14);
+  const rows = Math.ceil(list.length / cols), CW = cols === 1 ? 540 : 400, w = cols * CW + 40, h = 96 + rows * (size + 14);
   x.save(); x.translate(px, py); const s = back(clamp((t - t0) / 0.2)); x.scale(s, s); x.textAlign = 'center'; x.textBaseline = 'middle';
   x.beginPath(); x.roundRect(-w / 2, 0, w, h, 34); x.fillStyle = 'rgba(20,16,31,.92)'; x.fill(); x.lineWidth = 9; x.strokeStyle = col; x.stroke();
   x.fillStyle = col; x.font = '700 48px P'; x.fillText(head, 0, 46);
-  list.forEach((n, i) => { const a = back(clamp((t - t0 - 0.15 - i * dly) / 0.2)); if (a <= 0) return; const c = i % cols, r = Math.floor(i / cols); x.save(); x.translate((c - (cols - 1) / 2) * 400, 100 + r * (size + 14) + size / 2); x.scale(a, a); x.fillStyle = tc; x.font = `700 ${size}px P`; x.fillText(n, 0, 0, 380); x.restore(); });
+  list.forEach((n, i) => { const a = back(clamp((t - t0 - 0.15 - i * dly) / 0.2)); if (a <= 0) return; const c = i % cols, r = Math.floor(i / cols); x.save(); x.translate((c - (cols - 1) / 2) * CW, 100 + r * (size + 14) + size / 2); x.scale(a, a); x.fillStyle = tc; x.font = `700 ${size}px P`; x.fillText(n, 0, 0, CW - 30); x.restore(); });
   x.restore(); x.textBaseline = 'alphabetic';
 }
 function step(x, n, s1, s2, k, py = 430) {
@@ -150,19 +154,19 @@ episode({
   maxChars: 14,
   text: TEXT,
   colors: [['Team Dave', '#ff9d73'], [WI('Team Gio has'), '#b49cff'], ['bucket', '#ffe04d'], ['Unfair', '#ff6b6b'], ['Wheee', '#7ff0e6'], ['Arr I am a pirate', '#ffb86b'], ['Ye be Dave', '#ffb86b'],
-    ['Walk the plank', '#ffb86b'], ['Wait wait wait', '#ff6b6b'], ['Team Gio wins', '#b49cff'], ['Grape Captain', '#ffb86b'], ['Rate my look', '#cdb4ff'], ['Next time', '#cdb4ff']],
+    ['Walk the plank', '#ffb86b'], ['Wait wait wait', '#ff6b6b'], ['Haha', '#b49cff'], ['Grape Captain', '#ffb86b'], ['Rate my look', '#cdb4ff'], ['Bigger bucket next', '#cdb4ff']],
   shots: [
     // ===== 1. HOOK: Dave under the bucket, the score board counts up =====
     SH('hook', 0, (x, m, t, lt) => {
       const u = clamp(t / 0.9), nD = Math.round(lerp(0, 5, ease(u)));
       dave(x, m, 'dave', { pose: 'idle', mood: t > at('has 5') + 0.4 ? 'shock' : 'worried', look: [0.12, 0.95], tilt: Math.sin(t * 7) * 0.02 });
       const q = head(m, 'dave', 2.0); sweat(x, q[0] + 120, q[1] - 40, t, 3);
-      board(x, t, nD, null, clamp(t / 0.3), 740);
+      board(x, t, nD, null, clamp(t / 0.3), 770);
     }),
     SH('gio8', WI('Team Gio has'), (x, m, t, lt) => {
       const u = clamp(lt / 0.8), nG = Math.round(lerp(0, 8, ease(u)));
       gio(x, m, 'gio', { pose: lt > 0.7 ? 'point' : 'hips', mood: 'smug', look: [-0.5, 0.3], bob: hop(t, 1, 0.03) });
-      board(x, t, 5, nG, 1, 740);
+      board(x, t, 5, nG, 1, 770);
     }, { capY: 1280 }),
     SH('bucket', WI('The loser'), (x, m, t, lt) => {
       dave(x, m, 'dave', { pose: 'idle', mood: 'shock', look: [0.0, 1.0], tilt: Math.sin(t * 9) * 0.03 });
@@ -175,9 +179,9 @@ episode({
       txt(x, 'SMILE!', 540, 420, 130, '#ffe04d', pop(t, at('Smile Dave')), -0.04);
     }),
     SH('unfair', WI('Unfair'), (x, m, t, lt) => {
-      const run = clamp((t - at('I need') - 0.5) / 1.4);
+      const run = clamp((t - (at(WI('Stop one')) - 0.06 - 0.6)) / 1.0);
       const o = run > 0 ? { pose: 'panic', mood: 'effort', walk: t * 15, flip: true, bob: hop(t, 0, 0.08) } : { pose: 'panic', mood: 'angry', look: [0, 0], tilt: Math.sin(t * 22) * 0.04, bob: hop(t, 0, 0.06) };
-      moved(x, m, 'dave', -run * run * 6, o);
+      moved(x, m, 'dave', -run * run * 4.4, o);
       txt(x, 'UNFAIR!', 540, 380, 150, '#ff6b6b', pop(t, at('Unfair')), -0.05);
     }, { blur: 0 }),
     // ===== 2. STOP 1: the skatepark, Dave's five soldiers (the domino gag) =====
@@ -193,10 +197,10 @@ episode({
         mvActor(x, m, 's' + (i + 1), { style: FANS[i], pose: t > a ? 'wave' : 'hips', mood: 'happy', bob: hp, look: [0, 0.1] });
       }
       dave(x, m, 'dave', { pose: 'point', mood: cur >= 4 ? 'happy' : 'smug', look: [cur >= 0 ? -0.6 + cur * 0.3 : 0, 0.1] });
-      for (let i = 0; i <= cur; i++) { const p = mvScreen(m, 's' + (i + 1), 2.4 + (i % 2) * 0.55); card(x, DAVE_T[i], clamp(p[0], 270, 810), p[1], 40, '#ff7a59', '#fff', pop(t, at(w0 + i))); }
+      for (let i = 0; i <= cur; i++) { const p = mvScreen(m, 's' + (i + 1), 2.3 + (i % 2) * 0.62); card(x, DAVE_T[i], clamp(p[0], 250, 830), p[1], 40, '#ff7a59', '#fff', pop(t, at(w0 + i))); }
     }),
     SH('skater', WI('Wheee'), (x, m, t, lt) => {
-      const t0 = at('Wheee'), u = clamp((t - t0 - 0.1) / 1.0), r = lerp(6.5, -6.5, u); // metres right of the skater mark
+      const t0 = at('Wheee'), u = clamp((t - t0 - 0.2) / 1.05), r = lerp(-1.2, -6.5, u); // metres right of the skater mark
       for (let i = 0; i < 5; i++) {
         const rs = rightVec(m, 's' + (i + 1)), pS = mvAt(m, 's' + (i + 1)), pK = mvAt(m, 'skater');
         const rr = (pS.x - pK.x) * rs[0] + (pS.z - pK.z) * rs[1]; // where soldier i stands, to the right of the skater mark; the skater passes from right to left
@@ -212,14 +216,14 @@ episode({
     }, { blur: 3 }),
     // ===== 3. STOP 2: the pirate ship, Gio's eight; Dave sneaks in disguised and is thrown into the water =====
     SH('stop2', WI('Stop two'), (x, m, t, lt) => {
-      for (let i = 7; i >= 0; i--) mvActor(x, m, 'g' + (i + 1), { style: 'buddy', pose: i % 2 ? 'hips' : 'idle', mood: 'smug', look: [0, 0.1], bob: Math.sin(t * 3 + i) * 0.01 });
+      for (let i = 7; i >= 0; i--) mvActor(x, m, 'g' + (i + 1), { style: GT[i % 4], pose: i % 2 ? 'hips' : 'idle', mood: 'smug', look: [0, 0.1], bob: Math.sin(t * 3 + i) * 0.01 });
       mvActor(x, m, 'cap', { style: 'pirate', pose: 'hips', mood: 'smug', flip: true });
       moved(x, m, 'dave', Math.sin(t * 2) * 0.0, { pose: 'sneak', mood: 'smug', look: [0.8, 0.1], walk: t * 5, noShadow: false }, 'davep');
-      roll(x, GIO_T, 'TEAM GIO', '#7b5cf0', at('pirate ship') - 0.1, t, 540, 150, 2, 30, 0.14);
+      roll(x, GIO_T, 'TEAM GIO', '#7b5cf0', at('Stop two') + 0.2, t, 540, 110, 1, 44, 0.08);
       txt(x, 'STOP 2', 540, 760, 130, '#ffe04d', pop(t, at('Stop two')), 0.04);
     }),
     SH('disguise', WI('Arr I am'), (x, m, t, lt) => {
-      moved(x, m, 'dave', 0, { pose: lt < 1.0 ? 'sneak' : 'hips', mood: 'smug', look: [-0.6, 0.1], bob: hop(t, 0, 0.04), tilt: Math.sin(t * 8) * 0.025 }, 'davep');
+      const wI = at('I am'), wP = at('a pirate'); moved(x, m, 'dave', 0, { pose: t < wI ? 'sneak' : (t < wP ? 'hips' : 'thumb'), mood: t < wI ? 'smug' : (t < wP ? 'angry' : 'laugh'), look: [t < wP ? -0.6 : 0.3, 0.1], bob: hop(t, 0, 0.05), tilt: Math.sin(t * 8) * 0.03 }, 'davep');
       txt(x, 'ARR!', 540, 400, 170, '#ffb86b', pop(t, at('Arr I am')), -0.05);
     }, { blur: 2 }),
     SH('ye', WI('Ye be Dave'), (x, m, t, lt) => {
@@ -231,11 +235,11 @@ episode({
       if (gone) burst(x, 540, 460, 'GASP!', 0.9, clamp((t - at('Walk the plank') + 0.35) / 0.5));
     }, { blur: 0 }),
     SH('plank', WI('Walk the plank'), (x, m, t, lt) => {
-      const tw = at('Walk the plank') + 0.7, u = clamp((t - tw) / 0.9);                // Dave flies sideways into the water
-      const p = mvAt(m, 'dave'), rv = rightVec(m, 'dave'), R = 3.4;
+      const tw = at('Walk the plank') + 0.25, u = clamp((t - tw) / 0.8);                // Dave flies sideways into the water
+      const p = mvAt(m, 'dave'), rv = rightVec(m, 'dave'), R = 1.9;
       mvActor(x, m, 'cap', { style: 'pirate', pose: 'point', mood: 'laugh', flip: true, bob: hop(t, 0, 0.04) });
       if (u < 1) actor(x, m.c, p.x + rv[0] * R * u, p.z + rv[1] * R * u, { style: 'dave', pose: 'fly', mood: 'shock', rot: -u * 7.0, noShadow: u > 0.05 }, p.y + Math.sin(u * 3.1416) * 1.3 - u * u * 1.6);
-      else { const L = proj(m.c, [p.x + rv[0] * R, p.y - 1.5, p.z + rv[1] * R]), k = clamp((t - tw - 0.9) / 1.0); splash(x, L[0], L[1], k, '#9fe6ff'); burst(x, 540, 560, 'SPLASH!', 1.0, clamp((t - tw - 0.9) / 0.8)); }
+      else { const L = proj(m.c, [p.x + rv[0] * R, p.y - 1.5, p.z + rv[1] * R]), k = clamp((t - tw - 0.8) / 0.9); splash(x, L[0], L[1], k, '#9fe6ff'); burst(x, clamp(L[0] - 80, 260, 800), L[1] - 330, 'SPLASH!', 1.0, clamp((t - tw - 0.8) / 0.7)); }
     }),
     // ===== 4. STOP 3: the plaza, the bucket =====
     SH('stop3', WI('Stop three'), (x, m, t, lt) => {
@@ -252,23 +256,19 @@ episode({
       txt(x, n, 540, 540, 330, n === '1' ? '#ff6b6b' : '#ffe04d', pop(t, t0, 0.14), 0);
     }),
     SH('wait', WI('Wait wait wait'), (x, m, t, lt) => {
-      const w0 = WI('Wait wait wait');
-      const o = { pose: 'panic', mood: 'effort', walk: t * 15, bob: hop(t, 0, 0.06), flip: Math.sin(t * 5) > 0 };
-      moved(x, m, 'dave', Math.sin(t * 5) * 1.1, o);
+      const w0 = WI('Wait wait wait'), tp = at(w0 + 2) + 0.05, hit = t > tp;
+      const o = { pose: 'panic', mood: hit ? 'shock' : 'effort', walk: hit ? undefined : t * 15, bob: hop(t, 0, 0.06), flip: Math.sin(t * 5) > 0 };
+      if (!hit) moved(x, m, 'dave', Math.sin(t * 5) * 1.1, o); else dave(x, m, 'dave', { pose: 'panic', mood: 'shock', look: [0, 0.9], tilt: Math.sin(t * 24) * 0.04 });
+      paintDave(x, m, clamp((t - tp - 0.05) / 0.4), t, { mood: 'shock', look: [0, 0.4] });
       gio(x, m, 'gio', { pose: 'wave', mood: 'laugh', look: [-0.8, 0.2], bob: hop(t, 1, 0.07) });
-      [0, 1].forEach(i => txt(x, 'WAIT!', [300, 780][i], [380, 560][i], 120, '#ff6b6b', pop(t, at(w0 + i)), [-0.08, 0.07][i]));
+      [0, 1].forEach(i => txt(x, 'WAIT!', [300, 780][i], [380, 560][i], 120, '#ff6b6b', pop(t, at(w0 + i)) * (hit ? 0 : 1), [-0.08, 0.07][i]));
+      if (hit) { const q = head(m, 'dave', 1.8); splash(x, q[0], q[1], clamp((t - tp) / 0.9), '#8a45ff'); burst(x, 540, 540, 'SPLASH!', 1.0, clamp((t - tp) / 0.6)); }
     }, { blur: 0 }),
-    SH('splash', WI('Wait wait wait') + 2, (x, m, t, lt) => {
-      const tp = at(WI('Wait wait wait') + 2) + 0.25;
-      dave(x, m, 'dave', { pose: 'panic', mood: t > tp ? 'shock' : 'effort', look: [0, 0.9], tilt: Math.sin(t * 24) * 0.04 });
-      paintDave(x, m, clamp((t - tp - 0.08) / 0.5), t, { mood: 'shock', look: [0, 0.4] });
-      const q = head(m, 'dave', 1.8); if (t > tp) { splash(x, q[0], q[1], clamp((t - tp) / 1.0), '#8a45ff'); burst(x, 540, 540, 'SPLASH!', 1.0, clamp((t - tp) / 0.8)); }
-    }),
-    SH('wins', WI('Team Gio wins'), (x, m, t, lt) => {
-      for (let i = 0; i < 8; i++) { const r = Math.floor(i / 4), q = i % 4; moved(x, m, 'tg', (q - 1.5) * 1.1 + (r % 2) * 0.55, { pose: 'panic', mood: 'laugh', bob: hop(t, i, 0.13) }, 'buddy', r * 1.2); }
+    SH('wins', WI('Haha'), (x, m, t, lt) => {
+      for (let i = 0; i < 8; i++) { const r = Math.floor(i / 4), q = i % 4; moved(x, m, 'tg', (q - 1.5) * 1.1 + (r % 2) * 0.55, { pose: 'panic', mood: 'laugh', bob: hop(t, i, 0.13) }, GT[i % 4], r * 1.2); }
       gio(x, m, 'gio', { pose: 'panic', mood: 'laugh', bob: hop(t, 5, 0.15) });
       dave(x, m, 'dave', { pose: 'idle', mood: 'shock', look: [0.2, 0.4] }); paintDave(x, m, 1, t, { mood: 'shock', look: [0.2, 0.4] });
-      txt(x, 'TEAM GIO WINS!', 540, 420, 110, '#b49cff', pop(t, at('Team Gio wins')), 0.03);
+      txt(x, 'TEAM GIO WINS!', 540, 420, 110, '#b49cff', pop(t, at('Haha')), 0.03); sparkle(x, 280, 760, 30, t); sparkle(x, 800, 700, 34, t + 0.7);
     }),
     SH('grape', WI('Grape Captain'), (x, m, t, lt) => {
       const arrive = clamp(lt / 0.5);
@@ -279,7 +279,7 @@ episode({
     SH('rate', WI('Rate my look'), (x, m, t, lt) => {
       dave(x, m, 'dave', { pose: lt < 1.0 ? 'present' : 'hips', mood: 'smug', look: [0, 0.1], tilt: Math.sin(t * 3) * 0.05 }); paintDave(x, m, 1, t, { mood: 'smug', look: [0, 0.1] });
       sparkle(x, 760, 760, 28, t);
-      card(x, 'RATE DAVE 1 TO 10', 540, 360, 78, '#ffffff', INK, pop(t, at('Rate my look') + 0.05)); score(x, 540, 560, clamp((t - at('One to ten') + 0.1) / 1.2), t);
+      card(x, 'RATE DAVE 1 TO 10', 540, 250, 78, '#ffffff', INK, pop(t, at('Rate my look') + 0.05)); score(x, 540, 385, clamp((t - at('One to ten') + 0.1) / 1.2), t);
     }),
     SH('verdict', WI('One to ten') + 3, (x, m, t, lt) => {
       gio(x, m, 'gio', { pose: 'thumb', mood: 'smug', look: [-0.3, 0.1], bob: hop(t, 0, 0.03) });
@@ -287,38 +287,38 @@ episode({
       txt(x, '3 / 10', 540, 400, 220, '#ff6b6b', pop(t, at(WI('One to ten') + 3)), 0.05);
     }),
     // ===== 5. the asks (basketball court) =====
-    SH('ask1', WI('One subscribe'), (x, m, t, lt) => {
+    SH('ask1', WI('Subscribe'), (x, m, t, lt) => {
       dim(x, 0.18);
       dave(x, m, 'dave', { pose: 'point', mood: 'happy', look: [0.6, 0], bob: hop(t, 0, 0.03) }); gio(x, m, 'gio', { pose: 'wave', mood: 'happy', look: [-0.6, 0], bob: hop(t, 1, 0.03) });
-      step(x, 1, 'SUBSCRIBE', '', pop(t, at('One subscribe')), 290); subscribe(x, clamp((t - at('One subscribe') - 0.15) / 0.9, 0.01, 1), 540, 520); subCounter(x, lt - 0.4, SUB_N, 690, 'DAVE');
+      step(x, 1, 'SUBSCRIBE', '', pop(t, at('Subscribe')), 290); subscribe(x, clamp((t - at('Subscribe') - 0.15) / 0.9, 0.01, 1), 540, 520); subCounter(x, lt - 0.4, SUB_N, 690, 'DAVE');
     }, { blur: 5 }),
-    SH('ask2', WI('Two type'), (x, m, t, lt) => {
+    SH('ask2', WI('Type your team'), (x, m, t, lt) => {
       dim(x, 0.18);
-      const w = at('Two type'), full = t < w + 1.8 ? 'TEAM DAVE' : 'TEAM GIO', n = t < w + 1.8 ? clamp((t - w - 0.5) / 0.6) : clamp((t - w - 1.85) / 0.5);
+      const w = at('Type your team'), full = t < w + 1.8 ? 'TEAM DAVE' : 'TEAM GIO', n = t < w + 1.8 ? clamp((t - w - 0.5) / 0.6) : clamp((t - w - 1.85) / 0.5);
       dave(x, m, 'dave', { pose: 'thumb', mood: 'laugh', look: [0.6, 0], bob: hop(t, 0, 0.03) }); gio(x, m, 'gio', { pose: 'point', mood: 'smug', look: [-0.6, 0], bob: hop(t, 1, 0.03) });
       step(x, 2, 'TYPE YOUR TEAM', 'ON YOUTUBE', pop(t, w), 330); commentBox(x, full.slice(0, Math.floor(n * full.length)), pop(t, w + 0.2), t, 700);
     }, { blur: 5 }),
-    SH('ask3', WI('Three send'), (x, m, t, lt) => {
+    SH('ask3', WI('Send this'), (x, m, t, lt) => {
       dim(x, 0.18);
-      const u = clamp((t - at('send this') - 0.1) / 1.0);
+      const u = clamp((t - at('Send this') - 0.1) / 1.0);
       dave(x, m, 'dave', { pose: 'wave', mood: u > 0.9 ? 'shock' : 'happy', bob: hop(t, 0, 0.03) }); gio(x, m, 'gio', { pose: 'wave', mood: 'laugh', bob: hop(t, 1, 0.03) });
-      step(x, 3, 'SEND IT TO', '1 FRIEND', pop(t, at('Three send')), 330); plane(x, lerp(260, 840, ease(u)), lerp(760, 680, u) - Math.sin(u * 3.1416) * 160, 0.75, -0.25 + u * 0.6);
+      step(x, 3, 'SEND IT TO', '1 FRIEND', pop(t, at('Send this')), 330); plane(x, lerp(260, 840, ease(u)), lerp(760, 680, u) - Math.sin(u * 3.1416) * 160, 0.75, -0.25 + u * 0.6);
     }, { blur: 5 }),
     // ===== 6. next time + the loop (a bigger bucket, Dave looks up: this is where the video begins) =====
-    SH('next', WI('Next time'), (x, m, t, lt) => {
+    SH('next', WI('Bigger bucket'), (x, m, t, lt) => {
       dave(x, m, 'dave', { pose: 'idle', mood: 'worried', look: [0.3, 0.95], tilt: Math.sin(t * 6) * 0.02 }); gio(x, m, 'gio', { pose: 'present', mood: 'smug', look: [-0.5, 0.6] });
-      card(x, 'NEXT: A BIGGER BUCKET', 540, 420, 74, '#ff6b6b', '#fff', pop(t, at('Next time') + 0.1));
+      card(x, 'NEXT: A BIGGER BUCKET', 540, 420, 74, '#ff6b6b', '#fff', pop(t, at('Bigger bucket') + 0.05));
     }),
-    { from: WI('bigger bucket'), name: 'loop', capY: 1280, draw(t, lt, k) {
+    { from: WI('Bigger bucket') + 2, name: 'loop', capY: 1280, draw(t, lt, k) {
       const tt = t - DUR, m = mv('loop', 0);
-      return { c: m.c, bg: x => mvPlate(x, m), fg: x => { dave(x, m, 'dave', { pose: 'idle', mood: 'worried', look: [0.12, 0.95], tilt: Math.sin(tt * 7) * 0.02 }); const q = head(m, 'dave', 2.0); sweat(x, q[0] + 120, q[1] - 40, tt, 3); board(x, 0, 0, null, 1, 740); } };
+      return { c: m.c, bg: x => mvPlate(x, m), fg: x => { dave(x, m, 'dave', { pose: 'idle', mood: 'worried', look: [0.12, 0.95], tilt: Math.sin(tt * 7) * 0.02 }); const q = head(m, 'dave', 2.0); sweat(x, q[0] + 120, q[1] - 40, tt, 3); board(x, 0, 0, null, 1, 770); } };
     } },
   ],
   sfx: () => [
-    ['pop', 0.2], ['ding', at('has 5') + 0.3], ['ding', at('Team Gio has') + 0.7], ['creak', at('The loser') + 0.2], ['pop', at('Smile Dave')], ['bonk', at('Unfair') + 0.2],
-    ['whoosh', at('Stop one')], ['pop', at('One two three four five')], ['whoosh', at('Wheee')], ['bonk', at('Wheee') + 0.5], ['bonk', at('Wheee') + 0.8],
-    ['whoosh', at('Stop two')], ['pop', at('Arr I am')], ['ooh', at('Ye be Dave')], ['whoosh', at('Walk the plank') + 0.6], ['splash', at('Walk the plank') + 1.6],
-    ['whoosh', at('Stop three')], ['pop', at('Three Two One')], ['pop', at(WI('Three Two One') + 1)], ['creak', at('Wait wait wait')], ['splash', at(WI('Wait wait wait') + 2) + 0.25],
-    ['ooh', at('Team Gio wins')], ['ding', at('One to ten') + 0.6], ['click', at('One subscribe') + 0.7], ['ding', at('Two type') + 1.2], ['whoosh', at('send this') + 0.2],
+    ['pop', 0.2], ['ding', at('has 5') + 0.3], ['ding', at('Team Gio has') + 0.7], ['creak', at('The loser') + 0.2], ['bonk', at('Unfair') + 0.2],
+    ['whoosh', at('Stop one')], ['whoosh', at('Wheee')], ['bonk', at('Wheee') + 0.5], ['bonk', at('Wheee') + 0.8],
+    ['whoosh', at('Stop two')], ['ooh', at('Ye be Dave')], ['splash', at('Walk the plank') + 1.05],
+    ['whoosh', at('Stop three')], ['pop', at('Three Two One')], ['splash', at(WI('Wait wait wait') + 2) + 0.1],
+    ['ding', at('One to ten') + 0.6], ['click', at('Subscribe') + 0.7], ['whoosh', at('Send this') + 0.2],
   ],
 });
