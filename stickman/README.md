@@ -171,7 +171,7 @@ titles or shots. The model to copy is `episodes/s01_balloons.js`. All of these b
 - Sets: `street(x, c)` (sunset art-deco road), `swamp(x, c)` (mud track), `pad(x, {k, btn:'sq'|'tri'|'ls', press, rip, label})`
   (controller insert).
 - People: `actor(x, c, px, pz, opts, py)` or `guy(g, opts)` inside `billboard`. `style`: dave, buddy, cop, biker.
-  `mood`: neutral, happy, smug, shock, worried, angry, laugh, effort, dizzy. `pose`: idle, hips, present, point, belly,
+  `mood`: neutral, happy, smug, shock, worried, angry, laugh, effort, dizzy, proud (episode 012: closed calm eyes, raised brows, small smile). `pose`: idle, hips, present, point, belly,
   wheel, panic, thumb, push, wave, fly, sneak, stop. Also `walk`, `rot`, `flip`, `sit`, `lean`, `tilt`, `bob`, `shades`.
 - Vehicles: `car(x, c, {x, z, y, h, spin, shake, door, driver, lights, col, dark, stripe})`, `scooter(x, c, x, z, {rot, y})`.
 - Effects: `burst`, `dizzyStars`, `puffs`, `splash`, `speedLines`, `subscribe`, shapes `ell`, `line`, `path`, `star`, `poly`.
@@ -313,3 +313,11 @@ Apply to our Shorts (say in the LOG line which hook was used):
 - Split screen (engine to-do, not built yet): top half the thing that comes, bottom half Dave's or Gio's face reacting; own labels, not theirs.
 - Big number in the first 2 s, counting up, only with a number that is checked.
 - Every shot has something that moves or changes (see leerlog `REGEL EIGENAAR LEUK 2`).
+
+## Episode 012 "2 SECONDS TO LIVE" (22 to 27 December 2026): giant-thumb gags in `episodes/012_swipe.js`
+
+First stress hook (H1) made with real Maravista plates (PIER, CAFE, GAS, SHOW; plan written by `episodes/012_plan_gen.py`, plates via `mv_render.js`).
+Reusable pieces inside the episode file: a giant 2D thumb with weight (`thumb`, shadow `thumbShade`, `hoverAt`/`hang` over a head), the flick that carries a character off screen
+(`flickPos`/`drawFlick`/`carried`), a 2-second ring and DEATH n/3 marker (`ring`, `marker`, `deathUI`), a stats bar card (`stats`), ask cards the thumb flicks in (`askCard`) and
+a typed comment box (`typedBox`). `timings.py` now knows the alias "jill" for "Gio" (the transcription often hears it that way). The thumb sprite is plain canvas art and can be
+copied into another episode as is.

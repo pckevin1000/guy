@@ -171,6 +171,7 @@ function face(x, o) {
     ell(x, -0.31, hy - 0.01, 0.028, 0.045, '#7fd4ff'); ell(x, 0.31, hy - 0.01, 0.028, 0.045, '#7fd4ff'); }
   if (m === 'effort') { [-1, 1].forEach(s => line(x, [[s * ex + s * 0.07, ey + 0.07], [s * ex - s * 0.05, ey], [s * ex + s * 0.07, ey - 0.07]], INK, 0.042)); brow(-1, 0.1, 0.17); brow(1, 0.1, 0.17);
     path(x, [[mx - 0.14, hy - 0.14], [mx + 0.14, hy - 0.14], [mx + 0.11, hy - 0.24], [mx - 0.11, hy - 0.24]], '#fff', INK, 0.028); line(x, [[mx - 0.12, hy - 0.19], [mx + 0.12, hy - 0.19]], INK, 0.018); }
+  if (m === 'proud') { [-1, 1].forEach(s => line(x, [[s * ex - 0.085, ey + 0.015], [s * ex, ey - 0.045], [s * ex + 0.085, ey + 0.015]], INK, 0.042)); brow(-1, 0.2, 0.18); brow(1, 0.2, 0.18); line(x, [[mx - 0.1, hy - 0.17], [mx, hy - 0.23], [mx + 0.1, hy - 0.17]], INK, 0.036); }
   if (m === 'dizzy') { [-1, 1].forEach(s => { line(x, [[s * ex - 0.06, ey - 0.06], [s * ex + 0.06, ey + 0.06]], INK, 0.04); line(x, [[s * ex - 0.06, ey + 0.06], [s * ex + 0.06, ey - 0.06]], INK, 0.04); });
     line(x, [[mx - 0.11, hy - 0.19], [mx - 0.04, hy - 0.23], [mx + 0.04, hy - 0.17], [mx + 0.11, hy - 0.21]], INK, 0.03); }
 }
