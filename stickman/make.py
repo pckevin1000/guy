@@ -50,7 +50,7 @@ else:
     for cue in m['sfx']:
         s = lib['sounds'].get(cue[0])
         if not s: missing.add(cue[0]); continue
-        if 0 <= cue[1] < m['dur']: cues.append({'audioUrl': 'sfx://' + s['id'], 'atSeconds': round(cue[1], 2), 'volume': s['volume'], 'cue': cue[0]})
+        if 0 <= cue[1] < m['dur']: cues.append({'audioUrl': 'sfx://' + s['id'], 'atSeconds': round(cue[1], 2), 'volume': cue[2] if len(cue) > 2 else s['volume'], 'cue': cue[0]})   # a cue may carry its own volume: [name, second, volume]
     # vidiq_compose takes at most 24 sounds: drop the small ones first
     for small in ['click', 'pop', 'ding', 'whoosh']:
         while len(cues) > 24 and any(c['cue'] == small for c in cues):

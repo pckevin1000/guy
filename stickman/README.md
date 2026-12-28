@@ -321,3 +321,10 @@ Reusable pieces inside the episode file: a giant 2D thumb with weight (`thumb`, 
 (`flickPos`/`drawFlick`/`carried`), a 2-second ring and DEATH n/3 marker (`ring`, `marker`, `deathUI`), a stats bar card (`stats`), ask cards the thumb flicks in (`askCard`) and
 a typed comment box (`typedBox`). `timings.py` now knows the alias "jill" for "Gio" (the transcription often hears it that way). The thumb sprite is plain canvas art and can be
 copied into another episode as is.
+
+## Episode 013 "BOUGHT 1,000 SUBS" (28 December 2026): cardboard crowd and giant broom in `episodes/013_cardboard.js`
+
+Reusable pieces inside the episode file: the cardboard cutout (`cutSprite`, `cutout` with `yaw` to turn it round on its foot, `crowdOf` + `rows` for hundreds of them), the giant 2D
+`broom`, the `kiosk`, `notice` / `paperHat`, `pigeon`, one card style (`panel`, `marker`, `counter`, `zeroCard`, `typedBox`, `askCard`). `snap()` puts the camera on exactly the plate frame
+that is shown, so plates at 15 fps need no blending and there is no double image. The episode sits in its own function scope, so its short names cannot clash with the engine.
+A sound cue may now carry its own volume: `['whoosh', second, 0.35]` (make.py).
