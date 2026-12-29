@@ -1,0 +1,4 @@
+ffmpeg: this sandbox ran x264 at -preset veryfast -crf 22 instead of -preset slow -crf 25. That's much faster and keeps most of the picture quality, but the file is usually larger.
+dur 35.44 hook@0.00 hookb@2.34 lista@3.76 listb@5.54 gio@7.30 gyma@9.34 gymb@11.30 mkta@12.82 mktb@14.32 beacha@15.74 beachb@17.22 stravaa@18.68 stravab@20.34 close@22.22 thronea@23.92 throneb@26.02 teama@27.18 teamb@28.98 aska@30.96 askb@32.30 loop@34.10
+video /home/claude/guy/stickman/out/014_resolutions.mp4 26.7 MB duration 35.44
+soundEffects /home/claude/guy/stickman/out/014_resolutions.sfx.json 6 cues 
