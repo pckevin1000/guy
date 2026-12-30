@@ -1,0 +1,5 @@
+ffmpeg: this sandbox ran x264 at -preset veryfast -crf 22 instead of -preset slow -crf 25. That's much faster and keeps most of the picture quality, but the file is usually larger.
+dur 36.75 hook@0.00 wide@1.60 dave3@3.48 tvB@5.30 ots@7.10 smoke@8.84 gio7@10.44 flung@11.70 rise@13.12 tv25@14.18 base@15.38 steal@16.34 high@17.76 gio14@19.14 nodate@20.60 rel16@21.46 hero@22.70 look@23.96 join@24.90 gio20@26.78 code@27.74 crate@29.76 chance@31.46 subA@33.08 subB@34.04 loop@35.44
+TV sound muxed from /tmp/stick_tv_015b/tv_audio.wav
+video /home/claude/guy/stickman/out/015b_ashfront.mp4 16.4 MB duration 36.75
+soundEffects /home/claude/guy/stickman/out/015b_ashfront.sfx.json 6 cues 
