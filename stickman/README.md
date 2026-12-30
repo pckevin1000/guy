@@ -60,6 +60,12 @@ YouTube picks a cover frame by itself and may take one from the middle (it did f
 - The biggest action happens within the first 2 seconds, with a face showing a clear emotion. Keep it below the title.
 - `python3 make.py episodes/NNN_name.js --thumb <second>` (the best moment between 0 and 2.7) writes
   `out/NNN_name_thumb.jpg`. LOOK at it, then commit it with the episode.
+- **Cover = the known word in BIG letters (owner, 30 December 2026: "thumbnail beter, grote letters, Roblox ofzo, mensen kennen het al").** The cover
+  title is the thing a stranger already knows (ROBLOX, GTA 6, the grandma, a famous place), as big as the width allows (about 400 px), with one smaller
+  line under it. `THUMB_TITLE=$'ROBLOX\nGAME BY DAVE' python3 make.py episodes/NNN_name.js --thumb 0` draws that on frame 0 instead of the episode
+  title (the video itself keeps its own title; the cover is a separate jpg). Look at it, and only then commit it.
+- **Set the cover again after the video goes public.** YouTube can swap a custom cover for an automatic frame when the video goes public (it did for 013,
+  014 and 015b): set it as the last step, and check the channel's Shorts grid.
 - After the YouTube upload, set it as the thumbnail with Windsor `execute_action` youtube `update_video_thumbnail`
   (`video_id`, `image_url` = the raw.githubusercontent.com URL of the jpg). This is free. Do not buy or generate thumbnails.
 

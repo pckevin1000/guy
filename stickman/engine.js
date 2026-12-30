@@ -896,6 +896,17 @@ function captions(x, t, y = 1310) { // a shot may move the words (capY) off a fa
 // ---------- headline ----------
 // Big words over the first 3 seconds, so the opening frames work as a thumbnail. Full size from frame 0.
 function headline(x, t, text, end = 3) {
+  if (window.THUMB_TITLE) {   // cover only (make.py --thumb with THUMB_TITLE set): the known word BIG (owner, 30 December 2026: "grote letters")
+    x.save(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+    let y = 0;
+    window.THUMB_TITLE.split('\n').forEach((line, i) => {
+      let size = i ? 190 : 400; x.font = `700 ${size}px P`;
+      const w = x.measureText(line).width; if (w > 980) { size = Math.floor(size * 980 / w); x.font = `700 ${size}px P`; }
+      y = i ? y + size * 1.05 : 120 + size * 0.95;
+      x.lineWidth = 44; x.strokeStyle = '#000'; x.strokeText(line, 540, y); x.fillStyle = i ? '#fff' : '#ffe04d'; x.fillText(line, 540, y);
+    });
+    x.restore(); return;
+  }
   const a = clamp((end - t) / 0.25); if (!a) return;
   x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   text.split('\n').forEach((line, i) => {

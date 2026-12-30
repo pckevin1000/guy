@@ -25,6 +25,7 @@ const { spawn } = require('child_process');
     await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'mv.js'), 'utf8') });
   }
   await page.addScriptTag({ content: fs.readFileSync(epFile, 'utf8') });
+  if (process.env.THUMB_TITLE) await page.evaluate(t => { window.THUMB_TITLE = t; }, process.env.THUMB_TITLE);
   const meta = await page.evaluate(() => window.META);
   if (!meta) { console.error('episode did not call episode()'); process.exit(1); }
   fs.writeFileSync(metaFile, JSON.stringify(meta));
