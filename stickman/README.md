@@ -328,3 +328,17 @@ Reusable pieces inside the episode file: the cardboard cutout (`cutSprite`, `cut
 `broom`, the `kiosk`, `notice` / `paperHat`, `pigeon`, one card style (`panel`, `marker`, `counter`, `zeroCard`, `typedBox`, `askCard`). `snap()` puts the camera on exactly the plate frame
 that is shown, so plates at 15 fps need no blending and there is no double image. The episode sits in its own function scope, so its short names cannot clash with the engine.
 A sound cue may now carry its own volume: `['whoosh', second, 0.35]` (make.py).
+
+## Episode 015 MIDNIGHT (30 December 2026): "Dave Stopped Midnight", giant clock, hanging Dave, falling 2027 sign in `episodes/015_midnight.js`
+
+Hook H2 (anticipation): frame 0 already shows Dave hanging on the second hand of a giant clock at 23:59:50 with the title "CAN DAVE STOP 2027?"; the clock, Dave, Gio and the sign are all placed
+relative to one **clock point** in each Maravista plate (`episodes/015_plan_gen.py`: `rig()` builds a camera that orbits that point with az / dist / height / aim; `python3 episodes/015_plan_gen.py probe <shot>`
+prints where key points land on screen; in the episode `rel(m, r, aw, h)` places something r to the right of and aw away from the clock point using the shot's own yaw). 9 places (MARKET, PARK, BLV, CITY,
+CAFE, PALM, PIER, LUNA, SHOW), ground heights measured with VCS.groundAt are written in the plan generator. The first shot suppresses its caption on frame 0 (`this.capY = 9999` while t < 0.05 in the `SH` wrapper),
+and the last shot ends on exactly the first camera so the video loops.
+Reusable pieces inside the episode file: the **seven-segment LED readout** with rolling digits and a small live counter row (`d7`, `readout`, `led`, events list `EV`, `FRESH` for a second clock),
+the giant **clock** (`dialDraw`, `clockBody`, `clockAt`) with a **second hand that wipes** (keyframes `WK`, `handDeg`, `handTip`) and **Dave hanging from the hand** with a pendulum swing (`daveHang`, `HANG` arms),
+a **gear hatch** that jams and ejects a slice (`hatch`, `gear`, `slice`, `sparksAt`), a **textured 3D slab** drawn with affine triangles (`triTex`, `signDraw`: any canvas becomes a board that hangs, falls, tips flat and lands,
+its hole cut with destination-out and a face drawn through it with `headInHole`, legs from `legsLying`, `boardShadow`), `hintSign` (small far-away prop sprite for foreshadowing), `fwShow`/`firework`, `confetti`,
+`sticky` note, `factCard`, drop-in `askCard` (line arrays, no lateral slide so it never passes the safe line), `titleCard` (title in the foreground so it does not cover a face), `loopScene` (shared by the two last shots).
+`timings.py` knows the alias "sixty" for "60". Caption position per shot (`capY`) is 1340 on most shots (text centre about y 1300).

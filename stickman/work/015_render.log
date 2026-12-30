@@ -1,0 +1,4 @@
+ffmpeg: this sandbox ran x264 at -preset veryfast -crf 22 instead of -preset slow -crf 25. That's much faster and keeps most of the picture quality, but the file is usually larger.
+dur 34.93 hook@0.00 grab@1.76 wipe@3.26 wipeb@4.74 gio@6.32 gears@8.54 slap@9.92 point@11.66 card@13.36 flip@15.18 sixty@17.30 sixtyb@18.62 midnight@19.90 flat@21.58 hole@23.44 horn@25.80 note@27.56 askA@29.96 loopa@32.32 loop@33.58
+video /home/claude/guy/stickman/out/015_midnight.mp4 22.2 MB duration 34.93
+soundEffects /home/claude/guy/stickman/out/015_midnight.sfx.json 6 cues 
