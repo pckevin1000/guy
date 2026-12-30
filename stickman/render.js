@@ -46,7 +46,17 @@ const { spawn } = require('child_process');
     await page.evaluate(([fa, fb, f, keep]) => { window.PLATE_A = window.PL[fa]; window.PLATE_B = window.PL[fb]; window.PLATE_F = f; for (const k of Object.keys(window.PL)) if (!keep.includes(k)) delete window.PL[k]; }, [need[0], need[1], f, need]);
     for (const k of [...have]) if (!need.includes(k)) have.delete(k);
   };
-  const grab = async t => { await loadPlate(t); return page.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92).slice(23); }, t); };
+  // Optional TV track (tvtrack.py): TV_FRAMES = folder with tv_00000.jpg ... at 30 fps. The frame for time t is put in window.TVF
+  // (an Image, 854x480) for the episode to draw on a TV screen. Without TV_FRAMES nothing changes.
+  const TV = process.env.TV_FRAMES; let tvLast = -1;
+  const nTV = TV ? fs.readdirSync(TV).filter(f => /^tv_\d+\.jpg$/.test(f)).length : 0;
+  const loadTv = async t => {
+    if (!TV || !nTV) return;
+    const idx = Math.max(0, Math.min(nTV - 1, Math.round(t * 30)));
+    if (idx === tvLast) return; tvLast = idx;
+    await page.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); window.TVF = im; }, fs.readFileSync(path.join(TV, `tv_${String(idx).padStart(5, '0')}.jpg`)).toString('base64'));
+  };
+  const grab = async t => { await loadPlate(t); await loadTv(t); return page.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92).slice(23); }, t); };
   if (mode === 'stills') {
     for (const t of times) fs.writeFileSync(path.join(out, `s_${t}.jpg`), Buffer.from(await grab(parseFloat(t)), 'base64'));
   } else {

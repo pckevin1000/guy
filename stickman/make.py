@@ -44,6 +44,12 @@ else:
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     out = os.path.join(HERE, 'out', f'{name}.mp4')
     shutil.move(video, out)
+    tva = os.path.join(os.environ.get('TV_FRAMES', ''), 'tv_audio.wav') if os.environ.get('TV_FRAMES') else ''
+    if tva and os.path.exists(tva):
+        # the owner's own footage plays on a TV in the scene with its real sound (tvtrack.py already set the level): put it in the mp4
+        tmp = out + '.tmp.mp4'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', out, '-i', tva, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', tmp], check=True)
+        os.replace(tmp, out); print('TV sound muxed from', tva)
     lib = json.load(open(os.path.join(HERE, 'sounds.json')))
     m = json.load(open(meta))
     cues, missing = [], set()

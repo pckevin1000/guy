@@ -342,3 +342,35 @@ a **gear hatch** that jams and ejects a slice (`hatch`, `gear`, `slice`, `sparks
 its hole cut with destination-out and a face drawn through it with `headInHole`, legs from `legsLying`, `boardShadow`), `hintSign` (small far-away prop sprite for foreshadowing), `fwShow`/`firework`, `confetti`,
 `sticky` note, `factCard`, drop-in `askCard` (line arrays, no lateral slide so it never passes the safe line), `titleCard` (title in the foreground so it does not cover a face), `loopScene` (shared by the two last shots).
 `timings.py` knows the alias "sixty" for "60". Caption position per shot (`capY`) is 1340 on most shots (text centre about y 1300).
+
+## Episode 015b ASHFRONT promo (30 December 2026): "Dave made a game", the owner's own footage on a TV, in `episodes/015b_ashfront.js`
+
+**Concept.** A promo for the owner's own Roblox game ASHFRONT (36.75 s, 1080x1920, 30 fps, 26 shots, average 1.41 s, longest 2.02 s, shotcheck 0 FAIL). Hook **H6 (weird invention, "look what I made")** with the
+curiosity text `DAVE MADE\nA GAME` (title from frame 0, gone at 3 s). Dave and Gio sit on a couch in a NEW world, a night living room (`living3d` in `worlds.js`: `livingRoom`, `livingCouch`, `livingTable`,
+`livingRug`, `livingTV`; 0 Maravista places), and watch the development footage on a big TV. The narrator (George) is not drawn. Gag: at the house explosion (12.55, on the word "house") Dave is blasted off the couch;
+then a pillow base, stolen popcorn, a calendar card "NO DATE YET", binoculars hands, the empty seat, a drawn wooden crate with a ? and a steady golden glow, the TV fireball makes both jump. The last picture is the
+first picture again (rifle on the TV, Dave nervous), so it loops. Call to action: 1 SUBSCRIBE, 2 COMMENT: I'M IN (nothing else). Code card CODE: STICKMAN, "1 FREE CRATE", "A CHANCE AT AN ULTRA-RARE ITEM" (never "you get"),
+small print "Works when the game launches. Cosmetic items only.". Label "Development footage, not final gameplay" (34 px, white, dark outline, y 1412) is on in every shot. Only the word "Roblox" as text, no Roblox logo.
+
+**TV track (the owner's footage).** `tvtrack.py` (spec in `work/015b_tv_spec.json`) cuts the owner's clips into `tv_00000.jpg ...` (854x480, 30 fps, frame = `round(t * 30)`) plus `tv_audio.wav` (the footage's real sound, level
+already set) in a folder outside the repo. Render with `TV_FRAMES=/tmp/stick_tv_015b python3 make.py episodes/015b_ashfront.js` (the variable must be set on EVERY `make.py` / `--sheet` / `--thumb` call; without it the
+TV shows a grey placeholder). `render.js` puts the frame of the moment into `window.TVF`; `livingTV` draws it on the projected screen as a mesh of small affine triangles (`texTri`, `texQuad`), so the TV can be
+seen from any angle. `make.py` muxes `tv_audio.wav` into the mp4 (AAC 160k) only when `TV_FRAMES` is set, so older episodes render exactly as before. The raw clips and the frame folder are NOT in the repo.
+**When composing, keep the native audio of the scene** (the footage sound is in the mp4; the voices, George / Dave / Gio, come from the voiceover as always, and the 6 soft cues in `out/015b_ashfront.sfx.json`, each <= 0.45).
+Engine additions: `guy(..., {talk: 0..1})` opens the mouth on the spoken words (`talk(t, who)` in the episode reads the word times), `hatBack` draws Dave and Gio from behind, `episode({noCutFlash: true})` switches
+the white cut flash off. Stage trick used by the episode: the couch and the TV are set pieces with a position per shot (`ARR_F` for the front shots, `ARR_B` behind the couch), so every shot is composed like a stage.
+
+**Photosensitivity numbers (final mp4).** No flash of our own: the TV light on the actors is a constant glow, the crate glow rises once and stays (its rays turn slowly), no white cut flash. Frame-to-frame luma jumps >= 10
+(0-255, whole frame, signalstats YAVG): 14 in 36.75 s, all of them hard cuts between shots; at most **2 in any 1 s window** (limit 3); largest jump 30 at the cut into the subscribe shot (33.1). The two footage explosions
+(12.55 and 33.37) are single events inside the TV and cause no jump >= 10 in the whole frame.
+
+**Weak spots (honest).** Behind-the-couch shots use flat billboards of the heads and the big couch back hides the bodies; the TV is moved between shots (stage cheat); Dave's blast flight leaves the frame in about 0.3 s;
+the crate shot hides the bodies behind the crate and its small print touches the table; the label also stays on in the CTA shots where the TV is only a small part of the picture; the hook number H6 was taken from the
+README list because the hook-bank document could not be read; the mp4 is 36.767 s (1103 frames) against 36.75 s planned, audio 36.733 s.
+
+## Trends (owner, 30 December 2026)
+
+- **"funny cartoon"** (1.6 million searches today, +152%): put it in the description and the tags of every new Short, and in the title when it fits naturally.
+- **Story format "What if your grandma secretly trained you"** (1.1 million searches, +86,000%): this is the next daily Short.
+- Never write "gameplay" in a stickman title.
+- Skip real attacks and wars, football, other people's series, films and trailers.

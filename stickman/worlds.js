@@ -695,3 +695,159 @@ function roster(x, k, dave, gio, top = 330) {
   });
   x.restore();
 }
+
+// ---------- 7. LIVING ROOM at night (episode 015b): couch, a big TV on its own light, window, bookshelf ----------
+// The room is fixed (walls, window, shelf, lamp); the couch and the TV are "set pieces" with their own place and turn (o.couch, o.tv),
+// so every shot can be composed like a stage: a couch angled to the camera, the TV on the back wall. All art is our own.
+const LR = { RX: 4.4, ZB: 2.6, ZF: -2.7, HY: 3.0, TVW: 2.6, TVH: 1.46, TVY: 0.8 };
+// local -> world for an object at (cx, cz) turned by yaw (yaw 0: local +z = world +z; yaw PI: the object's front faces the camera)
+const rotP = (cx, cz, yaw) => { const cs = Math.cos(yaw), sn = Math.sin(yaw); return (lx, ly, lz) => [cx + lx * cs + lz * sn, ly, cz - lx * sn + lz * cs]; };
+// a box in the object's own frame b = [x0, x1, y0, y1, z0, z1]; cols by local face: pz (+z), nz (-z), px, nx, t (top); only the faces that look at the camera are drawn
+function obox(x, c, cx, cz, yaw, b, cols, ink = INK, lw = 0.03) {
+  const Wp = rotP(cx, cz, yaw), [x0, x1, y0, y1, z0, z1] = b, cs = Math.cos(yaw), sn = Math.sin(yaw);
+  const F = [
+    [[0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], 'pz'], [[0, 0, -1], [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], 'nz'],
+    [[1, 0, 0], [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], 'px'], [[-1, 0, 0], [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], 'nx'],
+    [[0, 1, 0], [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], 't'],
+  ];
+  F.forEach(([n, pts, k]) => {
+    const pw = pts.map(p => Wp(...p)), ctr = pw.reduce((a, p) => [a[0] + p[0] / 4, a[1] + p[1] / 4, a[2] + p[2] / 4], [0, 0, 0]);
+    const nw = [n[0] * cs + n[2] * sn, n[1], -n[0] * sn + n[2] * cs];
+    if (nw[0] * (c.x - ctr[0]) + nw[1] * (c.y - ctr[1]) + nw[2] * (c.z - ctr[2]) > 0) poly(x, c, pw, cols[k] || cols.def, ink, lw);
+  });
+}
+// colours for a box from one base colour: front = base, the other sides darker, the top lighter
+const toneSet = (col, front = 'pz') => { const o = { t: mixHex(col, '#ffffff', 0.22) }; ['pz', 'nz', 'px', 'nx'].forEach(k => o[k] = k === front ? col : mixHex(col, '#120818', (k[1] === 'z' ? 0.42 : 0.24))); return o; };
+const abox = (x, c, x0, x1, y0, y1, z0, z1, col, front = 'nz') => obox(x, c, 0, 0, 0, [x0, x1, y0, y1, z0, z1], toneSet(col, front));
+// the wall planes: (u, v) -> world
+const WALL = { back: (u, v) => [u, v, LR.ZB], rear: (u, v) => [u, v, LR.ZF], left: (u, v) => [-LR.RX, v, u], right: (u, v) => [LR.RX, v, u] };
+const prect = (x, c, P, u0, v0, u1, v1, fill, ink, lw) => poly(x, c, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], fill, ink, lw);
+function pclip(x, c, P, u0, v0, u1, v1, fn) { if (!trace(x, c, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)])) return; x.save(); x.clip(); fn(); x.restore(); }
+// the picture of the TV on its screen (a perspective mesh of small affine triangles); img = window.TVF
+function texTri(x, img, s0, s1, s2, t0, t1, t2) {
+  const d = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1]); if (Math.abs(d) < 1e-6) return;
+  const a = ((s1[0] - s0[0]) * (t2[1] - t0[1]) - (s2[0] - s0[0]) * (t1[1] - t0[1])) / d, b = ((s1[1] - s0[1]) * (t2[1] - t0[1]) - (s2[1] - s0[1]) * (t1[1] - t0[1])) / d;
+  const cc = ((t1[0] - t0[0]) * (s2[0] - s0[0]) - (t2[0] - t0[0]) * (s1[0] - s0[0])) / d, dd = ((t1[0] - t0[0]) * (s2[1] - s0[1]) - (t2[0] - t0[0]) * (s1[1] - s0[1])) / d, e = s0[0] - a * t0[0] - cc * t0[1], f = s0[1] - b * t0[0] - dd * t0[1];
+  const mx = (s0[0] + s1[0] + s2[0]) / 3, my = (s0[1] + s1[1] + s2[1]) / 3, ex = p => [p[0] + Math.sign(p[0] - mx) * 0.8, p[1] + Math.sign(p[1] - my) * 0.8];
+  x.save(); x.beginPath(); [s0, s1, s2].map(ex).forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.clip(); x.transform(a, b, cc, dd, e, f); x.drawImage(img, 0, 0); x.restore();
+}
+// P4 = [TL, TR, BR, BL] in world coordinates; img = an Image of iw x ih; the mesh follows the perspective
+function texQuad(x, c, img, P4, iw, ih, N = 8, M = 5) {
+  const bl = (u, v) => { const top = [lerp(P4[0][0], P4[1][0], u), lerp(P4[0][1], P4[1][1], u), lerp(P4[0][2], P4[1][2], u)], bot = [lerp(P4[3][0], P4[2][0], u), lerp(P4[3][1], P4[2][1], u), lerp(P4[3][2], P4[2][2], u)]; return [lerp(top[0], bot[0], v), lerp(top[1], bot[1], v), lerp(top[2], bot[2], v)]; };
+  const g = []; for (let j = 0; j <= M; j++) { g.push([]); for (let i = 0; i <= N; i++) { const v = toCam(c, bl(i / N, j / M)); g[j].push(v[2] < 0.3 ? null : scr(c, v)); } }
+  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
+    const a = g[j][i], b = g[j][i + 1], cc = g[j + 1][i + 1], d = g[j + 1][i]; if (!a || !b || !cc || !d) continue;
+    const u0 = i / N * iw, u1 = (i + 1) / N * iw, v0 = j / M * ih, v1 = (j + 1) / M * ih;
+    texTri(x, img, a, b, d, [u0, v0], [u1, v0], [u0, v1]); texTri(x, img, b, cc, d, [u1, v0], [u1, v1], [u0, v1]);
+  }
+}
+// where the screen of the TV is: [TL, TR, BR, BL] in world coordinates (for the episode: the label, close-ups, overlays)
+function tvCorners(tv, inset = 0) { const Wp = rotP(tv.x, tv.z, tv.yaw || 0), w = LR.TVW / 2 - inset, y0 = LR.TVY + inset, y1 = LR.TVY + LR.TVH - inset, z = -0.07; return [Wp(-w, y1, z), Wp(w, y1, z), Wp(w, y0, z), Wp(-w, y0, z)]; }
+function livingTV(x, c, t, tv) {
+  const yaw = tv.yaw || 0, Wp = rotP(tv.x, tv.z, yaw), w = LR.TVW / 2, bz = 0.07, y0 = LR.TVY, y1 = LR.TVY + LR.TVH, BZ = 0.11;
+  // the TV's own glow: constant (a cool wash on the wall and the floor), it does not follow the picture
+  const cc = toCam(c, Wp(0, (y0 + y1) / 2, -0.2));
+  if (cc[2] > 0.8) { const s = scr(c, cc); x.save(); x.globalCompositeOperation = 'screen'; glow(x, s[0], s[1], Math.min(1300, 2.9 * c.f / cc[2]), '#4f86d8'); x.restore(); }
+  pool(x, c, Wp(0, 0, -1.4)[0], Wp(0, 0, -1.4)[2], 2.4, '120,170,255', 0.2);
+  shadow(x, c, tv.x, tv.z - 0.2, 1.4);
+  // cabinet with doors, console, plant
+  obox(x, c, tv.x, tv.z, yaw, [-1.55, 1.55, 0, 0.5, -0.25, 0.25], toneSet('#5a3a27', 'nz'));
+  obox(x, c, tv.x, tv.z, yaw, [-1.55, 1.55, 0.5, 0.54, -0.27, 0.27], { def: '#3a2418', t: '#8a5c3c', nz: '#3a2418', pz: '#3a2418', px: '#2a1810', nx: '#2a1810' });
+  [-1.0, 0, 1.0].forEach(dx => { poly(x, c, [Wp(dx - 0.46, 0.08, -0.255), Wp(dx + 0.46, 0.08, -0.255), Wp(dx + 0.46, 0.44, -0.255), Wp(dx - 0.46, 0.44, -0.255)], '#6c4630', INK, 0.02); poly(x, c, [Wp(dx - 0.06, 0.28, -0.26), Wp(dx + 0.06, 0.28, -0.26), Wp(dx + 0.06, 0.3, -0.26), Wp(dx - 0.06, 0.3, -0.26)], '#e8c36a'); });
+  // the TV: feet, frame, screen
+  obox(x, c, tv.x, tv.z, yaw, [-0.36, 0.36, 0.54, y0 - 0.1, -0.05, 0.05], toneSet('#15131c', 'nz'));
+  obox(x, c, tv.x, tv.z, yaw, [-w - 0.09, w + 0.09, y0 - 0.09, y1 + 0.09, -BZ, 0.0], { def: '#0d0c14', nz: '#17151f', pz: '#0a0910', px: '#0a0910', nx: '#0a0910', t: '#2a2838' });
+  const P4 = tvCorners(tv), pts = P4.map(p => toCam(c, p));
+  poly(x, c, P4, '#0b0a10');
+  if (window.TVF && pts.every(v => v[2] > 0.3)) { x.save(); trace(x, c, P4); x.clip(); texQuad(x, c, window.TVF, P4, 854, 480, 8, 5); x.restore(); }
+  else if (!window.TVF) poly(x, c, P4, '#5b6a86');
+  // scanlines and glass: constant, never following the picture
+  if (pts.every(v => v[2] > 0.3)) {
+    const S = P4.map(p => proj(c, p)), lines = Math.max(8, Math.round(Math.hypot(S[0][0] - S[3][0], S[0][1] - S[3][1]) / 5));
+    x.save(); trace(x, c, P4); x.clip();
+    x.strokeStyle = 'rgba(0,0,0,0.07)'; x.lineWidth = 1.2; for (let i = 1; i < lines; i++) { const u = i / lines, a = [lerp(S[0][0], S[3][0], u), lerp(S[0][1], S[3][1], u)], b = [lerp(S[1][0], S[2][0], u), lerp(S[1][1], S[2][1], u)]; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+    const gl = x.createLinearGradient(S[0][0], S[0][1], S[2][0], S[2][1]); gl.addColorStop(0, 'rgba(255,255,255,0.13)'); gl.addColorStop(0.38, 'rgba(255,255,255,0.03)'); gl.addColorStop(0.42, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
+    x.restore();
+    poly(x, c, P4, null, 'rgba(0,0,0,.75)', 0.022);
+  }
+  // power light and the little console
+  const L = Wp(w - 0.1, y0 - 0.05, -BZ - 0.005), vl = toCam(c, L); if (vl[2] > 0.5) { const s = scr(c, vl); x.fillStyle = '#7dff9a'; x.beginPath(); x.arc(s[0], s[1], Math.max(2, 0.022 * c.f / vl[2]), 0, 7); x.fill(); }
+  obox(x, c, tv.x, tv.z, yaw, [0.55, 1.15, 0.54, 0.64, -0.17, 0.14], toneSet('#2c2a3a', 'nz'));
+  const Lc = Wp(0.62, 0.59, -0.175), vc = toCam(c, Lc); if (vc[2] > 0.5) { const s = scr(c, vc); glow(x, s[0], s[1], 0.12 * c.f / vc[2], '#4fe3d8'); x.fillStyle = '#4fe3d8'; x.beginPath(); x.arc(s[0], s[1], Math.max(2, 0.018 * c.f / vc[2]), 0, 7); x.fill(); }
+}
+function livingCouch(x, c, o, layer = 'all') {   // o = {x, z, yaw}: the front of the couch faces +z local (yaw PI = towards the camera)
+  const yaw = o.yaw || 0, Wp = rotP(o.x, o.z, yaw), cs = Math.cos(yaw), sn = Math.sin(yaw);
+  const base = '#c78d20', arm = '#dba02a', cush = '#f0bd3f', back = '#f7cb55';
+  const parts = [
+    [[-1.32, -1.1, 0.14, 0.8, -0.62, 0.56], arm, 'arm'], [[1.1, 1.32, 0.14, 0.8, -0.62, 0.56], arm, 'arm'],
+    [[-1.1, 1.1, 0.14, 0.46, -0.62, 0.56], base, 'base'], [[-1.1, 1.1, 0.46, 1.06, -0.62, -0.32], base, 'back'],
+    ...[[-1.08, -0.37], [-0.35, 0.35], [0.37, 1.08]].flatMap(([a, b]) => [[[a, b, 0.46, 0.6, -0.32, 0.56], cush, 'seat'], [[a + 0.03, b - 0.03, 0.6, 1.04, -0.34, -0.12], back, 'bk']]),
+    ...[[-1.2, -0.52], [-1.2, 0.46], [1.2, -0.52], [1.2, 0.46]].map(([a, z]) => [[a - 0.07, a + 0.07, 0, 0.14, z - 0.07, z + 0.07], '#4a2e1c', 'leg']),
+  ];
+  const ordered = parts.map(p => { const b = p[0], m = Wp((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2); return { p, d: Math.hypot(m[0] - c.x, m[1] - c.y, m[2] - c.z) }; }).sort((a, b) => b.d - a.d);
+  shadow(x, c, o.x, o.z, 1.45);
+  ordered.forEach(({ p }) => obox(x, c, o.x, o.z, yaw, p[0], toneSet(p[1], 'pz')));
+}
+// a coffee table with two cans; placed in front of the couch (follows its turn)
+function livingTable(x, c, o) {
+  const yaw = o.yaw || 0, px = o.x + Math.sin(yaw) * 1.45, pz = o.z + Math.cos(yaw) * 1.45, Wp = rotP(px, pz, yaw);
+  shadow(x, c, px, pz, 0.7);
+  obox(x, c, px, pz, yaw, [-0.55, 0.55, 0.34, 0.4, -0.3, 0.3], { def: '#7a4a2c', t: '#b0703f', pz: '#7a4a2c', nz: '#5e3820', px: '#5e3820', nx: '#5e3820' });
+  [[-0.49, -0.24], [0.49, -0.24], [-0.49, 0.24], [0.49, 0.24]].forEach(([a, z]) => obox(x, c, px, pz, yaw, [a - 0.035, a + 0.035, 0, 0.34, z - 0.035, z + 0.035], toneSet('#4a2e1c')));
+  [[-0.25, 0.08, '#e8433a'], [0.0, -0.1, '#4fb0ff']].forEach(([a, z, col]) => { const p = Wp(a, 0.4, z); bb(x, c, p[0], p[1], p[2], g => { rbox(g, -0.05, 0, 0.1, 0.17, 0.02, col, INK, 0.018); line(g, [[-0.045, 0.12], [0.045, 0.12]], '#fff', 0.025); ell(g, 0, 0.17, 0.05, 0.014, '#dfe3ee', INK, 0.012); }); });
+}
+// a patterned rug under the table and the front of the couch
+function livingRug(x, c, o) {
+  const yaw = o.yaw || 0, cx = o.x + Math.sin(yaw) * 0.95, cz = o.z + Math.cos(yaw) * 0.95, Wp = rotP(cx, cz, yaw), R = (a, b, col, ink) => poly(x, c, [Wp(-a, 0.012, -b), Wp(a, 0.012, -b), Wp(a, 0.012, b), Wp(-a, 0.012, b)], col, ink, 0.012);
+  R(1.75, 1.45, '#e9d9b8', INK); R(1.6, 1.3, '#a8323f'); R(1.45, 1.15, '#e9d9b8'); R(1.38, 1.08, '#2c3d7a');
+  for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) { const a = i * 0.36, b = j * 0.4; poly(x, c, [Wp(a, 0.014, b - 0.16), Wp(a + 0.14, 0.014, b), Wp(a, 0.014, b + 0.16), Wp(a - 0.14, 0.014, b)], (i + j) % 2 ? '#e9b43c' : '#d9506a'); }
+}
+function livingRoom(x, c, t, o = {}) {
+  const { RX, ZB, ZF, HY } = LR, couch = o.couch || { x: 0, z: 0, yaw: Math.PI }, tv = o.tv || { x: 0, z: ZB - 0.3, yaw: 0 };
+  x.fillStyle = '#100a1c'; x.fillRect(0, 0, W, H);
+  // ceiling, floor, four walls
+  poly(x, c, [[-RX, HY, ZF], [RX, HY, ZF], [RX, HY, ZB], [-RX, HY, ZB]], '#1a1330');
+  poly(x, c, [[-RX, 0, ZF], [RX, 0, ZF], [RX, 0, ZB], [-RX, 0, ZB]], '#7b5236');
+  for (let px = -RX, i = 0; px < RX; px += 0.3, i++) { quad(x, c, px, px + 0.012, ZF, ZB, 'rgba(40,18,8,.55)', 0.003); if (i % 2) quad(x, c, px + 0.02, px + 0.28, ZF, ZB, 'rgba(255,214,170,.06)', 0.004); for (let pz = ZF + ((i * 0.77) % 1.7); pz < ZB; pz += 1.7) quad(x, c, px, px + 0.3, pz, pz + 0.012, 'rgba(40,18,8,.5)', 0.003); }
+  if (o.rug !== false) livingRug(x, c, couch);
+  // walls
+  const wallCol = '#2b3769', wallDark = '#212b57';
+  [['back', ZB], ['rear', ZF]].forEach(([k, z]) => { const P = WALL[k]; prect(x, c, P, -RX, 0, RX, HY, wallCol); for (let u = -RX + 0.2; u < RX; u += 0.6) prect(x, c, P, u, 0.95, u + 0.28, HY, 'rgba(255,255,255,.035)'); prect(x, c, P, -RX, 0, RX, 0.95, wallDark); prect(x, c, P, -RX, 0.93, RX, 0.99, '#e6d3b0', INK, 0.012); prect(x, c, P, -RX, 0, RX, 0.12, '#efe2c6', INK, 0.012); [-2.4, -1.2, 0, 1.2, 2.4].forEach(u => prect(x, c, P, u - 0.45, 0.2, u + 0.45, 0.8, 'rgba(0,0,0,.12)', 'rgba(255,255,255,.06)', 0.01)); });
+  [['left'], ['right']].forEach(([k]) => { const P = WALL[k]; prect(x, c, P, ZF, 0, ZB, HY, wallCol); prect(x, c, P, ZF, 0, ZB, 0.95, wallDark); prect(x, c, P, ZF, 0.93, ZB, 0.99, '#e6d3b0', INK, 0.012); prect(x, c, P, ZF, 0, ZB, 0.12, '#efe2c6', INK, 0.012); });
+  // LEFT wall: a big window over the night city, curtains
+  { const P = WALL.left; prect(x, c, P, -0.9, 0.85, 1.9, 2.65, '#efe2c6', INK, 0.03);
+    pclip(x, c, P, -0.8, 0.95, 1.8, 2.55, () => {
+      const a = proj(c, P(0, 2.55)), b = proj(c, P(0, 0.95)); const g = x.createLinearGradient(0, a[1], 0, b[1]); ['#1a1a52', '#53357f', '#d0587a', '#ffb06a'].forEach((col, i) => g.addColorStop(i / 3, col)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const m = proj(c, P(1.35, 2.25)); glow(x, m[0], m[1], 90 * c.f / 1500 * 3, '#ffe9a8'); x.fillStyle = '#fff6d8'; x.beginPath(); x.arc(m[0], m[1], 22 * c.f / 1500 * 2.4, 0, 7); x.fill();
+      for (let i = 0; i < 11; i++) { const u0 = -0.8 + i * 0.25, h = 0.45 + rnd(i + 3) * 0.7; prect(x, c, P, u0, 0.95, u0 + 0.24, 0.95 + h, i % 2 ? '#1c1445' : '#271a55'); for (let wy = 0.99; wy < 0.95 + h - 0.06; wy += 0.12) for (let wz = u0 + 0.03; wz < u0 + 0.2; wz += 0.07) if (rnd(i * 31 + wy * 17 + wz * 7) > 0.5) prect(x, c, P, wz, wy, wz + 0.035, wy + 0.06, '#ffd873'); }
+    });
+    prect(x, c, P, 0.5, 0.95, 0.54, 2.55, '#efe2c6', INK, 0.01); prect(x, c, P, -0.8, 1.72, 1.8, 1.76, '#efe2c6', INK, 0.01);
+    [[-1.15, -0.55], [1.75, 2.35]].forEach(([u0, u1], i) => { prect(x, c, P, u0, 0.3, u1, 2.9, i ? '#b83a52' : '#b83a52', INK, 0.02); for (let k = 0; k < 5; k++) prect(x, c, P, u0 + (u1 - u0) * (k + 0.5) / 5 - 0.01, 0.3, u0 + (u1 - u0) * (k + 0.5) / 5 + 0.01, 2.9, 'rgba(0,0,0,.2)'); });
+    abox(x, c, -RX, -RX + 0.3, 0.62, 0.7, -0.95, 1.95, '#efe2c6', 'px'); }
+  // RIGHT wall: bookshelf with books, a plant, a trophy, a toy plane
+  { const P = WALL.right; abox(x, c, RX - 0.42, RX, 0, 2.5, -1.7, 1.5, '#6a4128', 'nx'); prect(x, c, P, -1.62, 0.08, 1.42, 2.42, '#2a1a22');
+    for (let r = 0; r < 5; r++) { const y = 0.08 + r * 0.47; abox(x, c, RX - 0.4, RX - 0.02, y, y + 0.05, -1.66, 1.46, '#8a5834', 'nx');
+      let u = -1.58; for (let i = 0; i < 13; i++) { const bw = 0.07 + rnd(r * 17 + i) * 0.1, bh = 0.24 + rnd(r * 11 + i + 4) * 0.16; if (u + bw > 1.38) break; if (r === 1 && i > 6 && i < 10) { u += bw; continue; } if (r === 3 && i < 3) { u += bw; continue; } prect(x, c, P, u, y + 0.05, u + bw, y + 0.05 + bh, ['#e8433a', '#4fb0ff', '#ffd34d', '#8a5cf0', '#4fe3a0', '#ff9ad0', '#f2f0e6'][(r * 3 + i) % 7], INK, 0.008); u += bw + 0.004; } }
+    bb(x, c, RX - 0.25, 0.58, 0.4, g => { g.rotate(0); path(g, [[-0.1, 0], [0.1, 0], [0.07, 0.2], [-0.07, 0.2]], '#ff8fb6', INK, 0.02); for (let k = 0; k < 6; k++) { const a = 0.2 + k * 0.5; ell(g, Math.cos(a) * 0.17, 0.3 + Math.sin(a) * 0.2, 0.12, 0.05, k % 2 ? '#2a9a68' : '#38b87c', INK, 0.012, a); } });
+    bb(x, c, RX - 0.25, 1.02, -0.9, g => { rbox(g, -0.12, 0, 0.24, 0.06, 0.02, '#4a3a20', INK, 0.015); line(g, [[0, 0.06], [0, 0.18]], '#ffd34d', 0.06); g.beginPath(); g.moveTo(-0.17, 0.5); g.quadraticCurveTo(-0.15, 0.18, 0, 0.18); g.quadraticCurveTo(0.15, 0.18, 0.17, 0.5); g.closePath(); g.fillStyle = '#ffd34d'; g.fill(); g.strokeStyle = INK; g.lineWidth = 0.02; g.stroke(); });
+    bb(x, c, RX - 0.25, 1.5, 0.9, g => { line(g, [[-0.22, 0.02], [0.24, 0.1]], '#e8e4f0', 0.07); path(g, [[-0.04, 0.05], [0.1, 0.05], [0.0, 0.3]], '#ff5c6c', INK, 0.014); path(g, [[-0.22, 0.04], [-0.16, 0.04], [-0.19, 0.14]], '#ff5c6c', INK, 0.012); }); }
+  // BACK wall: pictures, the LED strip behind the TV (constant), string lights
+  { const P = WALL.back, wp = (u, v, w, h, g, col) => { prect(x, c, P, u - w / 2 - 0.05, v - h / 2 - 0.05, u + w / 2 + 0.05, v + h / 2 + 0.05, '#e8d4a8', INK, 0.02); prect(x, c, P, u - w / 2, v - h / 2, u + w / 2, v + h / 2, g[0]); prect(x, c, P, u - w / 2, v - h / 2, u + w / 2, v - h / 2 + h * 0.5, g[1]); poly(x, c, [P(u - w / 2, v - h / 2 + h * 0.3), P(u - w * 0.1, v + h * 0.12), P(u + w * 0.18, v - h / 2 + h * 0.3)], col); poly(x, c, [P(u - w * 0.1, v - h / 2 + h * 0.3), P(u + w * 0.22, v + h * 0.02), P(u + w / 2, v - h / 2 + h * 0.3)], mixHex(col, '#000000', 0.2)); };
+    wp(-2.55, 1.95, 0.8, 0.62, ['#ffb06a', '#ff5c8a'], '#3a2a70'); wp(2.55, 1.95, 0.8, 0.62, ['#7fd8ff', '#3b6bd8'], '#1f2c68'); wp(-2.55, 1.15, 0.5, 0.4, ['#ffe08a', '#ff9a5a'], '#7a2a60');
+    const m = proj(c, P(0, 1.5)); x.save(); x.globalCompositeOperation = 'screen'; glow(x, m[0], m[1], Math.min(1500, 3.4 * c.f / Math.max(0.8, toCam(c, P(0, 1.5))[2])), '#7a4ae8'); x.restore();
+    bulbs(x, c, [-RX, 2.78, ZB - 0.1], [0, 2.8, ZB - 0.1], t, 0.3, 12); bulbs(x, c, [0, 2.8, ZB - 0.1], [RX, 2.78, ZB - 0.1], t + 2, 0.3, 12); }
+  // REAR wall (behind the couch): two pictures, a round clock, sconces
+  { const P = WALL.rear; [[-1.6, 1.9, 0.95, 0.7, '#ff7a59'], [1.6, 1.9, 0.95, 0.7, '#4fe3d8']].forEach(([u, v, w, h, col]) => { prect(x, c, P, u - w / 2 - 0.05, v - h / 2 - 0.05, u + w / 2 + 0.05, v + h / 2 + 0.05, '#e8d4a8', INK, 0.02); prect(x, c, P, u - w / 2, v - h / 2, u + w / 2, v + h / 2, '#1d1640'); const q = proj(c, P(u, v)), r = proj(c, P(u + w * 0.2, v)), rr = Math.abs(r[0] - q[0]); if (toCam(c, P(u, v))[2] > 0.5) { x.fillStyle = col; x.beginPath(); x.arc(q[0], q[1], rr, 0, 7); x.fill(); x.strokeStyle = INK; x.lineWidth = 3; x.stroke(); } });
+    { const q = toCam(c, P(0, 2.2)); if (q[2] > 0.5) { const s = scr(c, q), r = 0.32 * c.f / q[2]; x.fillStyle = '#fff6ea'; x.beginPath(); x.arc(s[0], s[1], r, 0, 7); x.fill(); x.lineWidth = Math.max(3, r * 0.14); x.strokeStyle = '#e0a93b'; x.stroke(); x.strokeStyle = INK; x.lineWidth = Math.max(2, r * 0.07); x.lineCap = 'round'; x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(s[0] + r * 0.45, s[1] - r * 0.3); x.moveTo(s[0], s[1]); x.lineTo(s[0] - r * 0.05, s[1] + r * 0.55); x.stroke(); } }
+    [-0.7, 0.7].forEach(u => { const q = toCam(c, P(u, 2.1)); if (q[2] > 0.8) { const s = scr(c, q); x.save(); x.globalCompositeOperation = 'screen'; glow(x, s[0], s[1], Math.min(500, 0.9 * c.f / q[2]), '#ffb45a'); x.restore(); } }); }
+  // floor lamp (warm, constant) and a plant by the TV wall, a side table with a lamp by the couch
+  { const lx = -2.55, lz = ZB - 0.6; shadow(x, c, lx, lz, 0.35); gline(x, c, [[lx, 0, lz], [lx, 1.75, lz]], '#2a2230', 0.05); const v = toCam(c, [lx, 1.95, lz]); if (v[2] > 0.6) { const s = scr(c, v); x.save(); x.globalCompositeOperation = 'screen'; glow(x, s[0], s[1], Math.min(900, 2.6 * c.f / v[2]), '#ffa347'); x.restore(); }
+    bb(x, c, lx, 1.7, lz, g => { path(g, [[-0.2, 0], [0.2, 0], [0.13, 0.34], [-0.13, 0.34]], '#ffd58a', INK, 0.03); ell(g, 0, 0.34, 0.13, 0.03, '#fff3c8', INK, 0.02); });
+    pool(x, c, lx, lz, 1.5, '255,170,80', 0.28); }
+  bb(x, c, 2.65, 0, ZB - 0.55, g => { path(g, [[-0.2, 0], [0.2, 0], [0.26, 0.5], [-0.26, 0.5]], '#c8553a', INK, 0.03); for (let k = 0; k < 9; k++) { const a = 0.3 + k * 0.33; ell(g, Math.cos(a) * 0.4, 0.95 + Math.sin(a) * 0.5, 0.26, 0.09, k % 2 ? '#2a9a68' : '#38b87c', INK, 0.02, a); } });
+  motes(x, t, '255,214,170', 14, 0.5);
+  if (o.rim !== false) RIM = '#8fd0ff';
+  livingTV(x, c, t, tv);
+  if (!o.noCouch) { livingCouch(x, c, couch); }
+  if (o.table !== false) livingTable(x, c, couch);
+}
