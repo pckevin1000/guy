@@ -1,0 +1,15 @@
+14:44 start: reading README
+14:45 scouting places (SURF SKATE HOOP LAKE LODGE SAND PORT JETTY QUAY SKY DOCK BUS HUT LOTUS)
+14:48 places picked: LAKE(hook/loop) SURF(g1) SKATE(g2) LODGE(g3 bench) HOOP SAND BUS; probing ground heights
+14:51 plan gen written (23 shots, 6 places); next: episode js
+14:53 writing episodes/017_trynot.js (part 1: props/HUD)
+14:58 episode js written, timings ok (80 words, 35.82 s, 24 shots); low-res plates rendering (/tmp/mvp017)
+15:04 sheet A+B reviewed: layout fixes applied (hook wider, gull, macro), re-rendering 11 low-res plates
+15:07 full-res plate render started (/tmp/mvp017full, log /tmp/st017/plates_full.log)
+15:17 plates rendering (shot 12 of 24)
+15:25 full plates done (24 shots); re-rendering g3s (new camera)
+15:26 shotcheck 0 FAIL (avg 1.5 s, max 2.1 s); full render started (work/017_render.log)
+15:34 camera moves made gentler (zoom instead of dolly); re-rendering 15 plates
+15:35 cover jpg made and looked at (out/017_trynot_thumb.jpg, 395 KB); waiting for plates
+15:44 plates done, full render #2 started
+15:47 final render done (35.82 s, 24 shots, 0 FAIL); committing

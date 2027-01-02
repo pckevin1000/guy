@@ -898,12 +898,13 @@ function captions(x, t, y = 1310) { // a shot may move the words (capY) off a fa
 function headline(x, t, text, end = 3) {
   if (window.THUMB_TITLE) {   // cover only (make.py --thumb with THUMB_TITLE set): the known word BIG (owner, 30 December 2026: "grote letters")
     x.save(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-    let y = 0;
-    window.THUMB_TITLE.split('\n').forEach((line, i) => {
-      let size = i ? 190 : 400; x.font = `700 ${size}px P`;
+    let y = 0; const TL = window.THUMB_TITLE.split('\n'), two = TL.some(l => l[0] === '#');   // lines that start with # are BIG lines (as wide as the width allows, episode 017), the others stay small (120 px)
+    TL.forEach((line, i) => {
+      const bigL = line[0] === '#'; if (bigL) line = line.slice(1);
+      let size = two ? (bigL ? 400 : 120) : (i ? 190 : 400); x.font = `700 ${size}px P`;
       const w = x.measureText(line).width; if (w > 980) { size = Math.floor(size * 980 / w); x.font = `700 ${size}px P`; }
       y = i ? y + size * 1.05 : 120 + size * 0.95;
-      x.lineWidth = 44; x.strokeStyle = '#000'; x.strokeText(line, 540, y); x.fillStyle = i ? '#fff' : '#ffe04d'; x.fillText(line, 540, y);
+      x.lineWidth = two && !bigL ? 28 : 44; x.strokeStyle = '#000'; x.strokeText(line, 540, y); x.fillStyle = two ? (bigL ? (i ? '#fff' : '#ffe04d') : '#4ff0e0') : (i ? '#fff' : '#ffe04d'); x.fillText(line, 540, y);
     });
     x.restore(); return;
   }

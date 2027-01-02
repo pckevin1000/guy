@@ -374,6 +374,18 @@ the white cut flash off. Stage trick used by the episode: the couch and the TV a
 the crate shot hides the bodies behind the crate and its small print touches the table; the label also stays on in the CTA shots where the TV is only a small part of the picture; the hook number H6 was taken from the
 README list because the hook-bank document could not be read; the mp4 is 36.767 s (1103 frames) against 36.75 s planned, audio 36.733 s.
 
+## Episode 017 TRY NOT TO LAUGH (2 January 2027): "Dave vs Gio", giant stopwatch, live timer and laugh meter in `episodes/017_trynot.js`
+
+Hook **H7 (challenge)**: frame 0 already shows the bet (Dave frozen next to a GIANT stopwatch at 20.00, Gio behind him with a bag of gags, title `TRY NOT\nTO LAUGH` in front, chip GAG 0/3). 24 shots (35.82 s, 1080x1920, 30 fps), six NEW Maravista places, none of them used in 012 to 016: LAKE (dock: hook,
+payoff, loop), HOOP (court), SURF (lifeguard beach: gag 1), SKATE (skatepark: gag 2), LODGE (lawn: gag 3), SAND (pink umbrellas). Plan written by `episodes/017_plan_gen.py` (same `rig()` / `ck` / `ry` idea as 016; ground heights LAKE 0.33, HOOP 0.08, SURF -1.11, SKATE 0.08, LODGE 0.04,
+SAND -0.87; the engine camera's principal point is y = 960, so `aimH` is the height that lands in the middle of the frame; ECU = dist 3.0, fov 40, face about 720 px tall).
+Reusable pieces inside the episode file: **giant stopwatch** (`stopBig`: red ring, ticks, sweeping hand, seven-segment LED window that counts; copy of 015's `d7`, new `ledStr`), **live timer pill + LAUGH METER card** with two face icons and gradient bars (`timerPill`, `meterCard`, `keyval` keyframes, `hud`),
+the GAG n/3 chip plus a big marker card (`chipGag`, `marker`), props with weight and shadow (`bagProp`, `banana`, `peelFloor`, `cushion` = round red rubber pillow that squashes, `fishProp`, `gull` = seagull that flies or stands and can wear Dave's cap via `capProp`, `bench` = 3D planks with back and
+front passes so actors can sit between them, `puff` = cream air-puff cloud, no words), the slip (`slipGio`: throw, step back, slide, flip, lands lying, `rot` + lowered `y`), the eye twitch overlay (`twitchEye`), `tears`, `confetti`, `winCard`, ask cards `pickCard` (three gag tiles that light up on "one, two, three"),
+`typedBox`, `subCard`, `sendCard` (one card per shot), a cap-less Dave (`STYLES.daveBald`, `hat: 'none'`). Loop: the last shot ends on exactly the first camera and pose; the title fades back in over the last 0.45 s and the stopwatch is back at 20.00.
+**Cover with several sizes**: `engine.js` `headline()` now knows `THUMB_TITLE` lines that start with `#` = BIG lines (as wide as 980 px allows), other lines stay small: `THUMB_TITLE=$'#TRY NOT\n#TO LAUGH\nDAVE vs GIO' python3 make.py episodes/017_trynot.js --thumb 0`. Old covers (no `#`) render as before.
+`timings.py`: numbers spoken as words ("twenty", "one", "three") were already aliased; the laugh was heard as four "ha". Timer maths: 20.00 at 5.34 s ("twenty seconds"), 0.00 at 24.2 s (the DING), GAG ticks at 8.42 / 13.32 / 18.44, Dave's meter 30 percent after the seagull, 90 after the banana, Gio's 100 percent at 22.6 ("cracked").
+
 ## Trends (owner, 30 December 2026)
 
 - **"funny cartoon"** (1.6 million searches today, +152%): put it in the description and the tags of every new Short, and in the title when it fits naturally.
